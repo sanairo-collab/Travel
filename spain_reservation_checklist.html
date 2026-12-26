@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
     <title>2027 스페인 가족여행 사전 예약 체크리스트</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
     <style>
@@ -42,29 +43,166 @@
             margin: 0 auto;
         }
 
+        /* Auth Gate */
+        .auth-gate {
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 18px;
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+            text-align: center;
+        }
+
+        .auth-card .flag {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .auth-card h1 {
+            font-size: 1.35rem;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .auth-card .auth-sub {
+            font-size: 0.86rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .auth-google-btn {
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: white;
+            color: #0f172a;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.15s;
+        }
+
+        .auth-google-btn:hover {
+            background: #f8fafc;
+        }
+
+        .auth-divider {
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #94a3b8;
+            font-size: 0.78rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #e2e8f0;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            text-align: left;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .auth-form input:focus {
+            border-color: var(--primary);
+        }
+
+        .auth-error {
+            margin-top: 12px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: none;
+            text-align: left;
+        }
+
+        .auth-error.show {
+            display: block;
+        }
+
+        .auth-note {
+            margin-top: 16px;
+            font-size: 0.76rem;
+            color: #64748b;
+            line-height: 1.45;
+        }
+
+        /* Header */
         header {
             background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
             color: white;
-            padding: 22px 26px;
+            padding: 20px 26px;
             border-radius: 14px;
-            margin-bottom: 18px;
+            margin-bottom: 16px;
             box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         header h1 {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 700;
             margin-bottom: 4px;
         }
 
         header p {
-            font-size: 0.9rem;
-            opacity: 0.9;
+            font-size: 0.86rem;
+            opacity: 0.92;
+        }
+
+        .sync-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+            font-size: 0.78rem;
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            font-weight: 600;
         }
 
         .header-actions {
@@ -76,13 +214,13 @@
         .btn {
             border: none;
             border-radius: 8px;
-            padding: 8px 14px;
-            font-size: 0.85rem;
+            padding: 8px 13px;
+            font-size: 0.83rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             transition: all 0.15s ease;
         }
 
@@ -138,29 +276,45 @@
             background: #fecaca;
         }
 
+        .permission-banner {
+            display: none;
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid #fecaca;
+            border-radius: 10px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .permission-banner.show {
+            display: block;
+        }
+
         /* Summary & Progress */
         .summary-panel {
             background: var(--card);
             border-radius: 12px;
-            padding: 16px 20px;
-            margin-bottom: 16px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         .progress-wrap {
             flex: 1;
-            min-width: 260px;
+            min-width: 240px;
         }
 
         .progress-label {
             display: flex;
             justify-content: space-between;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             font-weight: 600;
             margin-bottom: 6px;
         }
@@ -191,7 +345,7 @@
             color: var(--muted);
             padding: 6px 12px;
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.15s;
@@ -207,7 +361,7 @@
             padding: 7px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             width: 210px;
             outline: none;
         }
@@ -355,7 +509,7 @@
             background: white;
         }
 
-        /* Capture thumbnails */
+        /* Capture & PDF thumbnails */
         .capture-area {
             display: flex;
             flex-direction: column;
@@ -376,8 +530,8 @@
 
         .thumb-item {
             position: relative;
-            width: 58px;
-            height: 58px;
+            width: 60px;
+            height: 60px;
             border-radius: 6px;
             overflow: hidden;
             border: 1px solid var(--border);
@@ -406,7 +560,7 @@
         }
 
         .thumb-pdf-icon {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             background: #dc2626;
             color: white;
@@ -416,7 +570,7 @@
         }
 
         .thumb-pdf-name {
-            font-size: 0.62rem;
+            font-size: 0.6rem;
             color: #7f1d1d;
             line-height: 1.15;
             max-width: 100%;
@@ -582,7 +736,7 @@
         @media print {
             body { background: white; padding: 0; }
             header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-            .no-print { display: none !important; }
+            .no-print, .auth-gate { display: none !important; }
             .table-card { box-shadow: none; }
             table { min-width: 100%; font-size: 11px; }
             .drop-hint, .capture-actions, .thumb-del { display: none !important; }
@@ -592,21 +746,52 @@
 </head>
 <body>
 
-<div class="container">
+<!-- 로그인 화면 -->
+<div class="auth-gate" id="authGate">
+    <div class="auth-card">
+        <div class="flag">🇪🇸</div>
+        <h1>2027 스페인 가족여행<br>예약 체크리스트</h1>
+        <p class="auth-sub">승인된 가족 계정으로 로그인하면 예약번호와 PDF 바우처를 실시간으로 함께 볼 수 있습니다.</p>
+
+        <button class="auth-google-btn" id="googleLoginBtn" type="button">
+            <span>🔐</span> Google 계정으로 로그인
+        </button>
+
+        <div class="auth-divider">또는 이메일 로그인</div>
+
+        <form class="auth-form" id="emailLoginForm">
+            <input type="email" id="loginEmail" placeholder="이메일 주소" required autocomplete="email">
+            <input type="password" id="loginPassword" placeholder="비밀번호" required autocomplete="current-password">
+            <button class="btn btn-primary" style="width:100%; justify-content:center; padding:10px;" type="submit">로그인</button>
+        </form>
+
+        <div class="auth-error" id="authError"></div>
+        <p class="auth-note">※ 관리자가 Firebase 보안 규칙에 허용한 이메일만 데이터 열람 및 수정이 가능합니다.</p>
+    </div>
+</div>
+
+<!-- 메인 앱 -->
+<div class="container" id="appRoot" style="display:none;">
     <header>
         <div>
             <h1>🇪🇸 2027 스페인 가족여행 사전 예약 체크리스트</h1>
-            <p>2027.02.13(토) ~ 02.25(목) · 예약번호, 메모, 티켓 캡쳐 및 PDF 바우처를 브라우저에 자동 저장합니다</p>
+            <p>2027.02.13(토) ~ 02.25(목) · 예약번호, 메모, 이미지 및 PDF 바우처를 Firebase에 실시간 공유합니다</p>
+            <div class="sync-row no-print">
+                <span class="sync-pill" id="syncStatus">⏳ 연결 중...</span>
+                <span class="sync-pill" id="userBadge">👤 -</span>
+            </div>
         </div>
         <div class="header-actions no-print">
-            <button class="btn btn-white" onclick="openAddModal()">➕ 항목 추가</button>
-            <button class="btn btn-outline" onclick="exportBackup(false)" title="연결된 JSON 파일에 덮어쓰기 저장">💾 백업 저장 (덮어쓰기)</button>
-            <button class="btn btn-outline" onclick="exportBackup(true)" title="새 JSON 파일 경로 지정">📄 다른 이름으로 저장</button>
-            <button class="btn btn-outline" onclick="openBackupPicker()">📂 백업 불러오기</button>
-            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
-            <button class="btn btn-outline" onclick="window.print()">🖨️ 인쇄</button>
+            <button class="btn btn-white" id="addItemBtn">➕ 항목 추가</button>
+            <button class="btn btn-outline" id="exportBtn" title="현재 체크리스트 JSON 백업 저장">💾 JSON 백업</button>
+            <button class="btn btn-outline" id="printBtn">🖨️ 인쇄</button>
+            <button class="btn btn-outline" id="logoutBtn">로그아웃</button>
         </div>
     </header>
+
+    <div class="permission-banner" id="permissionBanner">
+        ⚠️ 이 계정은 열람/수정 권한이 없습니다. Firebase Firestore 보안 규칙에 현재 로그인 이메일을 추가해주세요.
+    </div>
 
     <div class="summary-panel no-print">
         <div class="progress-wrap">
@@ -639,7 +824,7 @@
                     <th style="width: 95px;">구분 / 우선</th>
                     <th style="width: 115px;">일정 / 도시</th>
                     <th style="width: 260px;">예약 항목 및 핵심 팁</th>
-                    <th style="width: 220px;">예약번호 / 확인코드 & 메모</th>
+                    <th style="width: 220px;">예약번호 / 확인코드 &amp; 메모</th>
                     <th style="width: 230px;">캡쳐 / PDF 바우처 등록 (드래그·붙여넣기)</th>
                     <th class="no-print" style="width: 56px; text-align:center;">관리</th>
                 </tr>
@@ -687,51 +872,87 @@
             <textarea id="newTip" rows="2" placeholder="예약 시 확인할 사항을 적어주세요"></textarea>
         </div>
         <div class="modal-footer">
-            <button class="btn btn-soft" onclick="closeAddModal()">취소</button>
-            <button class="btn btn-primary" onclick="saveNewItem()">추가하기</button>
+            <button class="btn btn-soft" id="cancelAddBtn">취소</button>
+            <button class="btn btn-primary" id="saveAddBtn">추가하기</button>
         </div>
     </div>
 </div>
 
 <!-- 이미지 / PDF 확대 라이트박스 -->
-<div class="modal-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+<div class="modal-backdrop" id="lightbox">
     <div class="lightbox-content">
         <img id="lightboxImg" src="" alt="예약 캡쳐 확대" style="display:none;">
         <iframe id="lightboxPdf" src="" title="PDF 바우처 미리보기" style="display:none;"></iframe>
         <div class="lightbox-caption" id="lightboxCaption"></div>
         <div class="lightbox-actions">
-            <a id="lightboxDownload" class="btn btn-primary" href="#" download style="display:none; text-decoration:none;">⬇️ 다운로드</a>
-            <button class="btn btn-white" onclick="closeLightbox()">닫기</button>
+            <a id="lightboxDownload" class="btn btn-primary" href="#" target="_blank" rel="noopener" download style="display:none; text-decoration:none;">⬇️ 열기 / 다운로드</a>
+            <button class="btn btn-white" id="closeLightboxBtn">닫기</button>
         </div>
     </div>
 </div>
 
 <div class="toast" id="toast">저장되었습니다</div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+    getFirestore,
+    collection,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    deleteDoc,
+    onSnapshot,
+    writeBatch
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Firebase 설정 (무료 Spark 플랜: Auth + Firestore만 사용, Storage 불필요)
+const firebaseConfig = {
+    apiKey: "AIzaSyCl8PfDXVj1qLVt1TcxqHt_qymY7X43zAI",
+    authDomain: "stock-game-768.firebaseapp.com",
+    projectId: "stock-game-768",
+    storageBucket: "stock-game-768.firebasestorage.app",
+    messagingSenderId: "89845431802",
+    appId: "1:89845431802:web:517763d2ba33bf4432b843"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// 기존 프로젝트와 충돌하지 않는 전용 컬렉션
+const ITEMS_COLLECTION = 'spain_2027_items';
+const ATTACHMENTS_COLLECTION = 'spain_2027_attachments';
+const CHUNKS_COLLECTION = 'spain_2027_attachment_chunks';
+const CHUNK_SIZE = 650000; // Firestore 1MB 문서 제한 대비 안전 크기
+const MAX_FILE_BYTES = 5 * 1024 * 1024; // 파일당 최대 5MB
+const blobCache = new Map(); // attId -> { url, mimeType }
+
 const DEFAULT_ITEMS = [
-    // 기타 / 항공
     { id: 'air_intl', cat: '기타', priority: '필수', date: '2/13 ~ 2/25', city: '마드리드 In/Out', title: '국제선 왕복 항공권', tip: 'In 2/13 19:25 도착 / Out 2/25 21:25 출발 (여권 유효기간 6개월+ 확인)' },
     { id: 'sim_card', cat: '기타', priority: '필수', date: '출국 전', city: '전 구간', title: '유럽 유심(USIM) / e-SIM', tip: '사전 구매 및 개통 방법 확인 (보조배터리 기내 휴대)' },
-
-    // 숙박
     { id: 'hotel_mad1', cat: '숙박', priority: '필수', date: '2/13~15 (2박)', city: '마드리드', title: '마드리드 1차 숙소 (아토차역/솔 인근)', tip: '성인 2 + 아동 1(3인 정원, 침대 2개+) 검색 필수. 마지막 1박과 동일 숙소 및 짐 보관 문의 권장' },
     { id: 'hotel_sev', cat: '숙박', priority: '필수', date: '2/15~18 (3박)', city: '세비야', title: '세비야 숙소 (산타크루스 인근)', tip: '레이 알폰소 엑스, 프티 팰리스 등 트리플/패밀리룸 3인 정원 확인' },
     { id: 'hotel_gra', cat: '숙박', priority: '필수', date: '2/18~20 (2박)', city: '그라나다', title: '그라나다 숙소 (대성당/누에바 광장 인근)', tip: '몬하스 델 카르멘, 안나카프리 등 전용 트리플룸 확인' },
     { id: 'hotel_bcn', cat: '숙박', priority: '필수', date: '2/20~24 (4박)', city: '바르셀로나', title: '바르셀로나 숙소 (카탈루냐 광장 인근)', tip: 'H10 메트로폴리탄(Classic Superior Triple 필수), HCC 몽블랑 등 4박 조건 확인' },
     { id: 'hotel_mad2', cat: '숙박', priority: '필수', date: '2/24~25 (1박)', city: '마드리드', title: '마드리드 2차 숙소 (귀국 전날)', tip: '1차 숙소와 동일 숙소 권장 (중간 짐 보관 연계)' },
-
-    // 장거리 교통
     { id: 'tr_mad_sev', cat: '교통', priority: '필수', date: '2/15 (월) 09:30', city: '마드리드 → 세비야', title: '고속열차 (Renfe AVE / Iryo)', tip: '아토차역 출발 → 산타 후스타역 도착. 2~3개월 전 오픈 시 즉시 예매' },
     { id: 'tr_sev_gra', cat: '교통', priority: '필수', date: '2/18 (목) 09:00', city: '세비야 → 그라나다', title: '기차 (Renfe Avant) 또는 ALSA 버스', tip: '기차는 하루 4편뿐이므로 오픈 시 빠른 예매 (매진 시 ALSA 우등버스)' },
     { id: 'tr_gra_bcn', cat: '교통', priority: '필수', date: '2/20 (토) 10:00', city: '그라나다 → 바르셀로나', title: '국내선 항공 (부엘링 Vueling 직항)', tip: '기본 운임은 기내 배낭만 포함 → 위탁 수하물(20~25kg) 2개 옵션 추가 결제' },
     { id: 'tr_bcn_mad', cat: '교통', priority: '필수', date: '2/24 (수) 09:30', city: '바르셀로나 → 마드리드', title: '고속열차 (Iryo / Ouigo / Renfe)', tip: '산츠역 → 아토차역 직행. 좌석 넓고 쾌적한 Iryo(이리요) 추천' },
-
-    // 관광지 & 공연
     { id: 'tour_palacio', cat: '관광·공연', priority: '필수', date: '2/14 (일) 10:00', city: '마드리드', title: '마드리드 왕궁', tip: '공식 사이트 시간대 티켓 예매 필수 (일요일 대기줄 방지)' },
+    { id: 'tour_sev_cath', cat: '관광·공연', priority: '필수', date: '2/15 (월) 14:30', city: '세비야', title: '세비야 대성당 & 히랄다 탑', tip: '공식 사이트 사전 예매 필수 (히랄다 탑 포함권 권장)' },
     { id: 'tour_alcazar', cat: '관광·공연', priority: '필수', date: '2/16 (화) 10:00', city: '세비야', title: '세비야 알카사르 (왕궁)', tip: '공식 사이트 사전 예약 필수, 지정 입장 시간 엄수' },
     { id: 'tour_flamenco', cat: '관광·공연', priority: '선택', date: '2/16 (화) 19:30', city: '세비야', title: '정통 플라멩코 공연', tip: '플라멩코 박물관 또는 라 카르보네리아 등 사전 예약 권장' },
-    { id: 'tour_sev_cath', cat: '관광·공연', priority: '필수', date: '2/17 (수) 15:00', city: '세비야', title: '세비야 대성당 & 히랄다 탑', tip: '공식 사이트 사전 예매 필수 (히랄다 탑 포함권 권장)' },
     { id: 'tour_gra_cath', cat: '관광·공연', priority: '권장', date: '2/18 (목) 14:00', city: '그라나다', title: '그라나다 대성당 & 왕실 예배당', tip: '온라인 사전 예매 권장' },
     { id: 'tour_alhambra', cat: '관광·공연', priority: '필수', date: '2/19 (금) 09:30', city: '그라나다', title: '알함브라 궁전 (나스르 궁전)', tip: '★최우선 예약★ 2~3개월 전 공식 사이트 예매. 지정 시간 1분 지연 시 입장 불가, 여권 원본 필수' },
     { id: 'tour_batllo', cat: '관광·공연', priority: '필수', date: '2/21 (일) 10:00', city: '바르셀로나', title: '카사 바트요', tip: '온라인 사전 예약 필수 (몰입형 AR 비디오 가이드 포함)' },
@@ -742,131 +963,23 @@ const DEFAULT_ITEMS = [
     { id: 'tour_prado', cat: '관광·공연', priority: '선택', date: '2/25 (목) 10:30', city: '마드리드', title: '프라도 미술관', tip: '관람 선택 시 사전 예매 권장' }
 ];
 
-const STORAGE_KEY = 'spain_2027_reservation_items_v1';
-const DB_NAME = 'Spain2027ReservationDB';
-const STORE_NAME = 'captures';
-const META_STORE_NAME = 'meta';
-
-let db = null;
-let backupFileHandle = null;
-let state = {
+const state = {
+    user: null,
     items: [],
+    attachments: {}, // { itemId: [ { id, itemId, name, mimeType, url, storagePath, createdAt } ] }
     filter: 'all',
-    search: '',
-    captures: {} // { itemId: [ { id, name, dataUrl } ] }
+    search: ''
 };
+
+let unsubItems = null;
+let unsubAttachments = null;
+let seedingDefaults = false;
 let activePasteItemId = null;
+let saveTimers = {};
 
-// IndexedDB 초기화 (대용량 캡쳐 이미지 및 백업 파일 핸들 안전 저장)
-function initDB() {
-    return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 2);
-        req.onupgradeneeded = (e) => {
-            const database = e.target.result;
-            if (!database.objectStoreNames.contains(STORE_NAME)) {
-                database.createObjectStore(STORE_NAME, { keyPath: 'id' });
-            }
-            if (!database.objectStoreNames.contains(META_STORE_NAME)) {
-                database.createObjectStore(META_STORE_NAME, { keyPath: 'key' });
-            }
-        };
-        req.onsuccess = (e) => {
-            db = e.target.result;
-            resolve(db);
-        };
-        req.onerror = (e) => reject(e);
-    });
-}
-
-function saveMeta(key, value) {
-    return new Promise((resolve) => {
-        if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return resolve();
-        const tx = db.transaction(META_STORE_NAME, 'readwrite');
-        tx.objectStore(META_STORE_NAME).put({ key, value });
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
-    });
-}
-
-function loadMeta(key) {
-    return new Promise((resolve) => {
-        if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return resolve(null);
-        const tx = db.transaction(META_STORE_NAME, 'readonly');
-        const req = tx.objectStore(META_STORE_NAME).get(key);
-        req.onsuccess = () => resolve(req.result ? req.result.value : null);
-        req.onerror = () => resolve(null);
-    });
-}
-
-function loadAllCapturesFromDB() {
-    return new Promise((resolve) => {
-        if (!db) return resolve({});
-        const tx = db.transaction(STORE_NAME, 'readonly');
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
-        req.onsuccess = () => {
-            const grouped = {};
-            for (const row of req.result) {
-                if (!grouped[row.itemId]) grouped[row.itemId] = [];
-                grouped[row.itemId].push(row);
-            }
-            resolve(grouped);
-        };
-        req.onerror = () => resolve({});
-    });
-}
-
-function saveCaptureToDB(captureObj) {
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).put(captureObj);
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e);
-    });
-}
-
-function deleteCaptureFromDB(captureId) {
-    return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).delete(captureId);
-        tx.oncomplete = () => resolve();
-        tx.onerror = (e) => reject(e);
-    });
-}
-
-function loadItems() {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-        try {
-            state.items = JSON.parse(saved);
-            let migrated = false;
-            const sevIdx = state.items.findIndex(it => it.id === 'tour_sev_cath');
-            if (sevIdx !== -1 && state.items[sevIdx].date === '2/15 (월) 14:30') {
-                state.items[sevIdx].date = '2/17 (수) 15:00';
-                const flamIdx = state.items.findIndex(it => it.id === 'tour_flamenco');
-                if (flamIdx !== -1 && sevIdx < flamIdx) {
-                    const [sevItem] = state.items.splice(sevIdx, 1);
-                    state.items.splice(flamIdx, 0, sevItem);
-                }
-                migrated = true;
-            }
-            if (migrated) saveItems();
-            return;
-        } catch (e) {}
-    }
-    state.items = DEFAULT_ITEMS.map(it => ({
-        ...it,
-        done: false,
-        code: '',
-        memo: '',
-        isCustom: false
-    }));
-    saveItems();
-}
-
-function saveItems() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
-    updateProgress();
+// --- UI helpers ---
+function setSyncStatus(text) {
+    document.getElementById('syncStatus').textContent = text;
 }
 
 function showToast(msg) {
@@ -874,7 +987,44 @@ function showToast(msg) {
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function showAuthError(msg) {
+    const el = document.getElementById('authError');
+    if (!msg) {
+        el.textContent = '';
+        el.classList.remove('show');
+        return;
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function getPriorityBadge(p) {
+    if (p === '필수') return '<span class="badge badge-essential">필수</span>';
+    if (p === '권장') return '<span class="badge badge-recommended">권장</span>';
+    return '<span class="badge badge-optional">선택</span>';
+}
+
+function isPdfAttachment(c) {
+    if (!c) return false;
+    if (c.mimeType === 'application/pdf') return true;
+    return /\.pdf$/i.test(c.name || '');
+}
+
+function isSupportedFile(file) {
+    if (!file) return false;
+    if (file.type && (file.type.startsWith('image/') || file.type === 'application/pdf')) return true;
+    return /\.pdf$/i.test(file.name || '');
 }
 
 function updateProgress() {
@@ -885,18 +1035,102 @@ function updateProgress() {
     document.getElementById('progressFill').style.width = `${pct}%`;
 }
 
-function getPriorityBadge(p) {
-    if (p === '필수') return '<span class="badge badge-essential">필수</span>';
-    if (p === '권장') return '<span class="badge badge-recommended">권장</span>';
-    return '<span class="badge badge-optional">선택</span>';
+// --- Firestore seeding & listeners ---
+async function seedDefaultItemsIfNeeded() {
+    if (seedingDefaults) return;
+    seedingDefaults = true;
+    try {
+        setSyncStatus('⏳ 기본 일정 초기화 중...');
+        const batch = writeBatch(db);
+        DEFAULT_ITEMS.forEach((it, idx) => {
+            const refDoc = doc(db, ITEMS_COLLECTION, it.id);
+            batch.set(refDoc, {
+                ...it,
+                order: idx,
+                done: false,
+                code: '',
+                memo: '',
+                isCustom: false,
+                updatedAt: Date.now()
+            });
+        });
+        await batch.commit();
+        showToast('기본 예약 체크리스트가 초기화되었습니다');
+    } catch (err) {
+        console.error('Seed error:', err);
+        handleFirestoreError(err);
+    } finally {
+        seedingDefaults = false;
+    }
 }
 
-function escapeHtml(str) {
-    return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+function handleFirestoreError(err) {
+    if (err && err.code === 'permission-denied') {
+        document.getElementById('permissionBanner').classList.add('show');
+        setSyncStatus('🔒 권한 없음');
+        showToast('접근 권한이 없는 계정입니다');
+    } else {
+        setSyncStatus('⚠️ 연결 오류');
+        showToast('오류: ' + (err?.message || 'Firebase 연결 실패'));
+    }
+}
+
+function stopListeners() {
+    if (unsubItems) { unsubItems(); unsubItems = null; }
+    if (unsubAttachments) { unsubAttachments(); unsubAttachments = null; }
+}
+
+function startListeners() {
+    stopListeners();
+    document.getElementById('permissionBanner').classList.remove('show');
+    setSyncStatus('⏳ 데이터 불러오는 중...');
+
+    unsubItems = onSnapshot(collection(db, ITEMS_COLLECTION), (snap) => {
+        if (snap.empty) {
+            seedDefaultItemsIfNeeded();
+            return;
+        }
+        const list = [];
+        snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+        state.items = list;
+        updateProgress();
+        renderTablePreserveFocus();
+        setSyncStatus('🟢 실시간 동기화 중');
+    }, handleFirestoreError);
+
+    unsubAttachments = onSnapshot(collection(db, ATTACHMENTS_COLLECTION), (snap) => {
+        const grouped = {};
+        snap.forEach(d => {
+            const data = { id: d.id, ...d.data() };
+            if (!grouped[data.itemId]) grouped[data.itemId] = [];
+            grouped[data.itemId].push(data);
+        });
+        Object.values(grouped).forEach(arr => arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
+        state.attachments = grouped;
+        renderTablePreserveFocus();
+    }, handleFirestoreError);
+}
+
+// --- Rendering (focus-safe while typing) ---
+function renderTablePreserveFocus() {
+    const active = document.activeElement;
+    const activeId = active?.dataset?.itemId;
+    const activeField = active?.dataset?.field;
+    const selStart = active?.selectionStart;
+    const selEnd = active?.selectionEnd;
+
+    renderTable();
+
+    if (activeId && activeField) {
+        const target = document.querySelector(`[data-item-id="${CSS.escape(activeId)}"][data-field="${CSS.escape(activeField)}"]`);
+        if (target) {
+            target.focus();
+            if (typeof selStart === 'number' && typeof selEnd === 'number') {
+                try { target.setSelectionRange(selStart, selEnd); } catch {}
+            }
+        }
+    }
 }
 
 function renderTable() {
@@ -919,23 +1153,25 @@ function renderTable() {
     }
 
     tbody.innerHTML = filtered.map(item => {
-        const caps = state.captures[item.id] || [];
+        const caps = state.attachments[item.id] || [];
         const thumbsHtml = caps.map(c => {
             const isPdf = isPdfAttachment(c);
             const inner = isPdf
                 ? `<div class="thumb-pdf"><span class="thumb-pdf-icon">PDF</span><span class="thumb-pdf-name">${escapeHtml(c.name)}</span></div>`
-                : `<img src="${c.dataUrl}" alt="${escapeHtml(c.name)}">`;
+                : (c.inlineDataUrl
+                    ? `<img src="${escapeHtml(c.inlineDataUrl)}" alt="${escapeHtml(c.name)}">`
+                    : `<div class="thumb-pdf" style="background:#eff6ff; color:#1e40af;"><span class="thumb-pdf-icon" style="background:#1d4ed8;">IMG</span><span class="thumb-pdf-name">${escapeHtml(c.name)}</span></div>`);
             return `
-            <div class="thumb-item" onclick="openLightbox('${c.id}', '${escapeHtml(item.title)}')" title="${escapeHtml(c.name)}">
+            <div class="thumb-item" data-action="view" data-att-id="${escapeHtml(c.id)}" data-title="${escapeHtml(item.title)}" title="${escapeHtml(c.name)}">
                 ${inner}
-                <button class="thumb-del no-print" onclick="event.stopPropagation(); removeCapture('${item.id}', '${c.id}')" title="첨부 삭제">×</button>
+                <button class="thumb-del no-print" data-action="del-att" data-item-id="${escapeHtml(item.id)}" data-att-id="${escapeHtml(c.id)}" title="첨부 삭제">×</button>
             </div>`;
         }).join('');
 
         return `
-        <tr class="${item.done ? 'is-done' : ''}" data-id="${item.id}" onmouseenter="activePasteItemId='${item.id}'">
+        <tr class="${item.done ? 'is-done' : ''}" data-row-id="${escapeHtml(item.id)}">
             <td class="check-col">
-                <input type="checkbox" class="row-check" ${item.done ? 'checked' : ''} onchange="toggleDone('${item.id}', this.checked)">
+                <input type="checkbox" class="row-check" data-action="toggle" data-item-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''}>
             </td>
             <td>
                 <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
@@ -952,32 +1188,29 @@ function renderTable() {
                 <div class="item-tip">${escapeHtml(item.tip)}</div>
             </td>
             <td>
-                <input type="text" class="input-code" placeholder="예약번호 / 확인코드 입력" value="${escapeHtml(item.code)}"
-                    oninput="updateField('${item.id}', 'code', this.value)">
-                <textarea class="input-memo" rows="1" placeholder="예약처, 결제금액, 시간 등 메모"
-                    oninput="updateField('${item.id}', 'memo', this.value)">${escapeHtml(item.memo)}</textarea>
+                <input type="text" class="input-code" data-item-id="${escapeHtml(item.id)}" data-field="code"
+                    placeholder="예약번호 / 확인코드 입력" value="${escapeHtml(item.code)}">
+                <textarea class="input-memo" rows="1" data-item-id="${escapeHtml(item.id)}" data-field="memo"
+                    placeholder="예약처, 결제금액, 시간 등 메모">${escapeHtml(item.memo)}</textarea>
             </td>
             <td>
                 <div class="capture-area">
                     <div class="capture-actions no-print">
                         <label class="btn btn-sm btn-soft" style="cursor:pointer;">
                             📎 이미지 / PDF 첨부
-                            <input type="file" accept="image/*,application/pdf,.pdf" multiple style="display:none" onchange="handleFiles(event, '${item.id}')">
+                            <input type="file" accept="image/*,application/pdf,.pdf" multiple style="display:none" data-action="upload" data-item-id="${escapeHtml(item.id)}">
                         </label>
-                        <button class="btn btn-sm btn-soft" onclick="focusPaste('${item.id}')" title="클립보드 캡쳐 붙여넣기">📋 Ctrl+V</button>
+                        <button class="btn btn-sm btn-soft" data-action="paste-hint" data-item-id="${escapeHtml(item.id)}" title="클립보드 캡쳐 붙여넣기">📋 Ctrl+V</button>
                     </div>
                     <div class="thumb-list">${thumbsHtml}</div>
-                    <div class="drop-hint no-print"
-                        ondragover="event.preventDefault(); this.classList.add('dragover')"
-                        ondragleave="this.classList.remove('dragover')"
-                        ondrop="handleDrop(event, '${item.id}', this)">
+                    <div class="drop-hint no-print" data-drop-item="${escapeHtml(item.id)}">
                         ${caps.length ? `총 ${caps.length}개 등록됨 (클릭하여 보기)` : '이미지·PDF 드래그 또는 Ctrl+V'}
                     </div>
                 </div>
             </td>
             <td class="no-print" style="text-align:center; vertical-align:middle;">
                 ${item.isCustom
-                    ? `<button class="btn btn-sm btn-danger-soft" onclick="deleteItem('${item.id}')" title="항목 삭제">삭제</button>`
+                    ? `<button class="btn btn-sm btn-danger-soft" data-action="del-item" data-item-id="${escapeHtml(item.id)}">삭제</button>`
                     : `<span style="font-size:0.75rem; color:#94a3b8;">기본</span>`
                 }
             </td>
@@ -985,23 +1218,41 @@ function renderTable() {
     }).join('');
 }
 
-function toggleDone(id, checked) {
-    const item = state.items.find(i => i.id === id);
-    if (!item) return;
-    item.done = checked;
-    saveItems();
-    renderTable();
+// --- CRUD operations ---
+async function toggleDone(id, checked) {
+    try {
+        setSyncStatus('⏳ 저장 중...');
+        await updateDoc(doc(db, ITEMS_COLLECTION, id), {
+            done: checked,
+            updatedAt: Date.now(),
+            updatedBy: state.user?.email || ''
+        });
+        setSyncStatus('🟢 실시간 동기화 중');
+    } catch (err) {
+        handleFirestoreError(err);
+    }
 }
 
-function updateField(id, field, value) {
+function scheduleFieldUpdate(id, field, value) {
     const item = state.items.find(i => i.id === id);
-    if (!item) return;
-    item[field] = value;
-    clearTimeout(window._saveTimer);
-    window._saveTimer = setTimeout(() => {
-        saveItems();
-        showToast('자동 저장되었습니다');
-    }, 350);
+    if (item) item[field] = value;
+
+    const key = `${id}:${field}`;
+    clearTimeout(saveTimers[key]);
+    saveTimers[key] = setTimeout(async () => {
+        try {
+            setSyncStatus('⏳ 저장 중...');
+            await updateDoc(doc(db, ITEMS_COLLECTION, id), {
+                [field]: value,
+                updatedAt: Date.now(),
+                updatedBy: state.user?.email || ''
+            });
+            setSyncStatus('🟢 실시간 동기화 중');
+            showToast('저장되었습니다');
+        } catch (err) {
+            handleFirestoreError(err);
+        }
+    }, 550);
 }
 
 function fileToDataUrl(file) {
@@ -1013,72 +1264,374 @@ function fileToDataUrl(file) {
     });
 }
 
-function isPdfAttachment(c) {
-    if (!c) return false;
-    if (c.mimeType === 'application/pdf') return true;
-    if (typeof c.dataUrl === 'string' && c.dataUrl.startsWith('data:application/pdf')) return true;
-    if (typeof c.name === 'string' && c.name.toLowerCase().endsWith('.pdf')) return true;
-    return false;
+// 이미지 자동 압축 (Firestore 무료 용량 절약 및 1MB 제한 내 인라인 저장)
+function compressImageFile(file, maxDim = 1400, quality = 0.8) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                let { width, height } = img;
+                if (width > maxDim || height > maxDim) {
+                    const ratio = Math.min(maxDim / width, maxDim / height);
+                    width = Math.round(width * ratio);
+                    height = Math.round(height * ratio);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, width, height);
+                ctx.drawImage(img, 0, 0, width, height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = () => resolve(reader.result);
+            img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
 }
 
-function isSupportedFile(file) {
-    if (!file) return false;
-    if (file.type && (file.type.startsWith('image/') || file.type === 'application/pdf')) return true;
-    return /\.pdf$/i.test(file.name || '');
+function dataUrlToBlobUrl(dataUrl) {
+    const parts = dataUrl.split(',');
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+    const bstr = atob(parts[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) u8arr[n] = bstr.charCodeAt(n);
+    return URL.createObjectURL(new Blob([u8arr], { type: mime }));
 }
 
-async function addImageFiles(itemId, fileList) {
+async function uploadFiles(itemId, fileList) {
     const files = Array.from(fileList).filter(isSupportedFile);
     if (!files.length) {
         showToast('이미지 또는 PDF 파일만 등록할 수 있습니다');
         return;
     }
 
-    if (!state.captures[itemId]) state.captures[itemId] = [];
-    for (const file of files) {
-        const dataUrl = await fileToDataUrl(file);
-        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
-        const cap = {
-            id: `cap_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-            itemId,
-            name: file.name || (isPdf ? 'voucher.pdf' : 'capture.png'),
-            mimeType: isPdf ? 'application/pdf' : (file.type || 'image/png'),
-            dataUrl
-        };
-        await saveCaptureToDB(cap);
-        state.captures[itemId].push(cap);
+    try {
+        setSyncStatus(`⏳ 파일 저장 중 (${files.length}개)...`);
+        let uploadedCount = 0;
+
+        for (const file of files) {
+            if (file.size > MAX_FILE_BYTES) {
+                alert(`"${file.name}" 파일이 5MB를 초과합니다.\n무료 Firestore 용량 보호를 위해 5MB 이하 파일만 등록할 수 있습니다.`);
+                continue;
+            }
+
+            const attId = `att_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+            const originalName = file.name || (isPdf ? 'voucher.pdf' : 'capture.jpg');
+
+            let dataUrl;
+            let mimeType;
+            if (isPdf) {
+                dataUrl = await fileToDataUrl(file);
+                mimeType = 'application/pdf';
+            } else {
+                dataUrl = await compressImageFile(file);
+                mimeType = 'image/jpeg';
+            }
+
+            // 작은 파일(이미지 등)은 메타 문서에 바로 인라인 저장 → 즉시 썸네일 표시
+            if (dataUrl.length <= CHUNK_SIZE) {
+                await setDoc(doc(db, ATTACHMENTS_COLLECTION, attId), {
+                    itemId,
+                    name: originalName,
+                    mimeType,
+                    inlineDataUrl: dataUrl,
+                    chunkCount: 0,
+                    size: file.size || 0,
+                    uploadedBy: state.user?.email || '',
+                    createdAt: Date.now()
+                });
+            } else {
+                // 큰 PDF/이미지는 650KB 청크로 분할해 Firestore에 무료 저장
+                const chunks = [];
+                for (let i = 0; i < dataUrl.length; i += CHUNK_SIZE) {
+                    chunks.push(dataUrl.slice(i, i + CHUNK_SIZE));
+                }
+                const batch = writeBatch(db);
+                chunks.forEach((chunkData, idx) => {
+                    batch.set(doc(db, CHUNKS_COLLECTION, `${attId}_${idx}`), {
+                        attId,
+                        index: idx,
+                        data: chunkData
+                    });
+                });
+                batch.set(doc(db, ATTACHMENTS_COLLECTION, attId), {
+                    itemId,
+                    name: originalName,
+                    mimeType,
+                    inlineDataUrl: '',
+                    chunkCount: chunks.length,
+                    size: file.size || 0,
+                    uploadedBy: state.user?.email || '',
+                    createdAt: Date.now()
+                });
+                await batch.commit();
+            }
+            uploadedCount++;
+        }
+
+        setSyncStatus('🟢 실시간 동기화 중');
+        if (uploadedCount > 0) {
+            showToast(`첨부파일 ${uploadedCount}개가 저장되었습니다`);
+        }
+    } catch (err) {
+        console.error('Upload error:', err);
+        handleFirestoreError(err);
     }
-    renderTable();
-    showToast(`첨부파일 ${files.length}개가 등록되었습니다`);
 }
 
-function handleFiles(e, itemId) {
-    addImageFiles(itemId, e.target.files);
-    e.target.value = '';
-}
-
-function handleDrop(e, itemId, el) {
-    e.preventDefault();
-    el.classList.remove('dragover');
-    if (e.dataTransfer && e.dataTransfer.files) {
-        addImageFiles(itemId, e.dataTransfer.files);
+async function deleteAttachmentDocs(target) {
+    const chunkCount = target.chunkCount || 0;
+    const batch = writeBatch(db);
+    for (let i = 0; i < chunkCount; i++) {
+        batch.delete(doc(db, CHUNKS_COLLECTION, `${target.id}_${i}`));
+    }
+    batch.delete(doc(db, ATTACHMENTS_COLLECTION, target.id));
+    await batch.commit();
+    const cached = blobCache.get(target.id);
+    if (cached) {
+        URL.revokeObjectURL(cached.url);
+        blobCache.delete(target.id);
     }
 }
 
-function focusPaste(itemId) {
-    activePasteItemId = itemId;
-    showToast('이제 Ctrl+V를 눌러 클립보드 캡쳐를 붙여넣으세요');
+async function removeAttachment(itemId, attId) {
+    const list = state.attachments[itemId] || [];
+    const target = list.find(a => a.id === attId);
+    if (!target) return;
+    if (!confirm(`"${target.name}" 파일을 삭제할까요?`)) return;
+
+    try {
+        setSyncStatus('⏳ 삭제 중...');
+        await deleteAttachmentDocs(target);
+        setSyncStatus('🟢 실시간 동기화 중');
+        showToast('첨부파일이 삭제되었습니다');
+    } catch (err) {
+        handleFirestoreError(err);
+    }
 }
+
+async function saveNewItem() {
+    const title = document.getElementById('newTitle').value.trim();
+    if (!title) {
+        alert('예약 항목명을 입력해주세요.');
+        return;
+    }
+    const id = `custom_${Date.now()}`;
+    const maxOrder = state.items.reduce((m, i) => Math.max(m, i.order ?? 0), 0);
+    try {
+        setSyncStatus('⏳ 저장 중...');
+        await setDoc(doc(db, ITEMS_COLLECTION, id), {
+            cat: document.getElementById('newCat').value,
+            priority: document.getElementById('newPriority').value,
+            date: document.getElementById('newDate').value.trim() || '일정 미정',
+            city: document.getElementById('newCity').value.trim() || '스페인',
+            title,
+            tip: document.getElementById('newTip').value.trim(),
+            done: false,
+            code: '',
+            memo: '',
+            isCustom: true,
+            order: maxOrder + 1,
+            updatedAt: Date.now(),
+            updatedBy: state.user?.email || ''
+        });
+        document.getElementById('addModal').classList.remove('open');
+        document.getElementById('newTitle').value = '';
+        document.getElementById('newDate').value = '';
+        document.getElementById('newCity').value = '';
+        document.getElementById('newTip').value = '';
+        setSyncStatus('🟢 실시간 동기화 중');
+        showToast('새 예약 항목이 추가되었습니다');
+    } catch (err) {
+        handleFirestoreError(err);
+    }
+}
+
+async function deleteItem(id) {
+    if (!confirm('이 항목과 첨부파일을 모두 삭제할까요?')) return;
+    try {
+        setSyncStatus('⏳ 삭제 중...');
+        const atts = state.attachments[id] || [];
+        for (const a of atts) {
+            await deleteAttachmentDocs(a);
+        }
+        await deleteDoc(doc(db, ITEMS_COLLECTION, id));
+        setSyncStatus('🟢 실시간 동기화 중');
+        showToast('항목이 삭제되었습니다');
+    } catch (err) {
+        handleFirestoreError(err);
+    }
+}
+
+async function resolveAttachmentDataUrl(found) {
+    if (found.inlineDataUrl) return found.inlineDataUrl;
+    const chunkCount = found.chunkCount || 0;
+    if (chunkCount <= 0) return null;
+
+    const parts = [];
+    for (let i = 0; i < chunkCount; i++) {
+        const snap = await getDoc(doc(db, CHUNKS_COLLECTION, `${found.id}_${i}`));
+        if (!snap.exists()) throw new Error('첨부파일 일부 조각을 찾지 못했습니다.');
+        parts.push(snap.data().data);
+    }
+    return parts.join('');
+}
+
+async function openLightbox(attId, title) {
+    for (const list of Object.values(state.attachments)) {
+        const found = list.find(c => c.id === attId);
+        if (found) {
+            try {
+                let viewUrl = null;
+                if (blobCache.has(found.id)) {
+                    viewUrl = blobCache.get(found.id).url;
+                } else {
+                    setSyncStatus('⏳ 파일 불러오는 중...');
+                    const dataUrl = await resolveAttachmentDataUrl(found);
+                    if (!dataUrl) throw new Error('파일 데이터가 비어 있습니다.');
+                    viewUrl = isPdfAttachment(found) ? dataUrlToBlobUrl(dataUrl) : dataUrl;
+                    if (isPdfAttachment(found)) {
+                        blobCache.set(found.id, { url: viewUrl, mimeType: found.mimeType });
+                    }
+                    setSyncStatus('🟢 실시간 동기화 중');
+                }
+
+                const imgEl = document.getElementById('lightboxImg');
+                const pdfEl = document.getElementById('lightboxPdf');
+                const dlEl = document.getElementById('lightboxDownload');
+
+                if (isPdfAttachment(found)) {
+                    imgEl.style.display = 'none';
+                    imgEl.src = '';
+                    pdfEl.src = viewUrl;
+                    pdfEl.style.display = 'block';
+                } else {
+                    pdfEl.style.display = 'none';
+                    pdfEl.src = '';
+                    imgEl.src = viewUrl;
+                    imgEl.style.display = 'block';
+                }
+                dlEl.href = viewUrl;
+                dlEl.download = found.name || 'attachment';
+                dlEl.style.display = 'inline-flex';
+                document.getElementById('lightboxCaption').textContent = `${title} — ${found.name}`;
+                document.getElementById('lightbox').classList.add('open');
+            } catch (err) {
+                console.error(err);
+                handleFirestoreError(err);
+            }
+            return;
+        }
+    }
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightboxImg').src = '';
+    document.getElementById('lightboxPdf').src = '';
+}
+
+function exportJsonBackup() {
+    const payload = {
+        version: 2,
+        exportedAt: new Date().toISOString(),
+        items: state.items,
+        attachments: state.attachments
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'spain_2027_reservations_backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('JSON 백업을 저장했습니다');
+}
+
+// --- Event delegation ---
+const tbody = document.getElementById('checklistBody');
+
+tbody.addEventListener('mouseover', (e) => {
+    const row = e.target.closest('tr[data-row-id]');
+    if (row) activePasteItemId = row.dataset.rowId;
+});
+
+tbody.addEventListener('change', (e) => {
+    const el = e.target;
+    if (el.dataset.action === 'toggle') {
+        toggleDone(el.dataset.itemId, el.checked);
+    } else if (el.dataset.action === 'upload') {
+        uploadFiles(el.dataset.itemId, el.files);
+        el.value = '';
+    }
+});
+
+tbody.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.dataset.field === 'code' || el.dataset.field === 'memo') {
+        scheduleFieldUpdate(el.dataset.itemId, el.dataset.field, el.value);
+    }
+});
+
+tbody.addEventListener('click', (e) => {
+    const delAttBtn = e.target.closest('[data-action="del-att"]');
+    if (delAttBtn) {
+        e.stopPropagation();
+        removeAttachment(delAttBtn.dataset.itemId, delAttBtn.dataset.attId);
+        return;
+    }
+    const viewEl = e.target.closest('[data-action="view"]');
+    if (viewEl) {
+        openLightbox(viewEl.dataset.attId, viewEl.dataset.title);
+        return;
+    }
+    const pasteBtn = e.target.closest('[data-action="paste-hint"]');
+    if (pasteBtn) {
+        activePasteItemId = pasteBtn.dataset.itemId;
+        showToast('이제 Ctrl+V를 눌러 클립보드 캡쳐를 붙여넣으세요');
+        return;
+    }
+    const delItemBtn = e.target.closest('[data-action="del-item"]');
+    if (delItemBtn) {
+        deleteItem(delItemBtn.dataset.itemId);
+    }
+});
+
+tbody.addEventListener('dragover', (e) => {
+    const hint = e.target.closest('.drop-hint');
+    if (hint) {
+        e.preventDefault();
+        hint.classList.add('dragover');
+    }
+});
+
+tbody.addEventListener('dragleave', (e) => {
+    const hint = e.target.closest('.drop-hint');
+    if (hint) hint.classList.remove('dragover');
+});
+
+tbody.addEventListener('drop', (e) => {
+    const hint = e.target.closest('.drop-hint');
+    if (hint) {
+        e.preventDefault();
+        hint.classList.remove('dragover');
+        if (e.dataTransfer?.files?.length) {
+            uploadFiles(hint.dataset.dropItem, e.dataTransfer.files);
+        }
+    }
+});
 
 document.addEventListener('paste', (e) => {
-    if (!activePasteItemId) return;
-    const tag = (document.activeElement && document.activeElement.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA') {
-        const items = e.clipboardData && e.clipboardData.items;
-        const hasImage = items && Array.from(items).some(it => it.type.startsWith('image/'));
-        if (!hasImage) return;
-    }
-    const items = e.clipboardData && e.clipboardData.items;
+    if (!state.user || !activePasteItemId) return;
+    const items = e.clipboardData?.items;
     if (!items) return;
     const files = [];
     for (const it of items) {
@@ -1089,250 +1642,24 @@ document.addEventListener('paste', (e) => {
     }
     if (files.length) {
         e.preventDefault();
-        addImageFiles(activePasteItemId, files);
+        uploadFiles(activePasteItemId, files);
     }
 });
 
-async function removeCapture(itemId, captureId) {
-    if (!confirm('이 캡쳐 이미지를 삭제할까요?')) return;
-    await deleteCaptureFromDB(captureId);
-    state.captures[itemId] = (state.captures[itemId] || []).filter(c => c.id !== captureId);
-    renderTable();
-    showToast('캡쳐가 삭제되었습니다');
-}
-
-let currentLightboxBlobUrl = null;
-
-function dataUrlToBlobUrl(dataUrl) {
-    const parts = dataUrl.split(',');
-    const mimeMatch = parts[0].match(/:(.*?);/);
-    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
-    const bstr = atob(parts[1]);
-    let n = bstr.length;
-    const u8arr = new Uint8Array(n);
-    while (n--) {
-        u8arr[n] = bstr.charCodeAt(n);
-    }
-    return URL.createObjectURL(new Blob([u8arr], { type: mime }));
-}
-
-function openLightbox(captureId, title) {
-    for (const list of Object.values(state.captures)) {
-        const found = list.find(c => c.id === captureId);
-        if (found) {
-            if (currentLightboxBlobUrl) {
-                URL.revokeObjectURL(currentLightboxBlobUrl);
-                currentLightboxBlobUrl = null;
-            }
-            const imgEl = document.getElementById('lightboxImg');
-            const pdfEl = document.getElementById('lightboxPdf');
-            const dlEl = document.getElementById('lightboxDownload');
-
-            if (isPdfAttachment(found)) {
-                currentLightboxBlobUrl = dataUrlToBlobUrl(found.dataUrl);
-                imgEl.style.display = 'none';
-                imgEl.src = '';
-                pdfEl.src = currentLightboxBlobUrl;
-                pdfEl.style.display = 'block';
-                dlEl.href = currentLightboxBlobUrl;
-                dlEl.download = found.name || 'voucher.pdf';
-                dlEl.style.display = 'inline-flex';
-            } else {
-                pdfEl.style.display = 'none';
-                pdfEl.src = '';
-                imgEl.src = found.dataUrl;
-                imgEl.style.display = 'block';
-                dlEl.href = found.dataUrl;
-                dlEl.download = found.name || 'capture.png';
-                dlEl.style.display = 'inline-flex';
-            }
-
-            document.getElementById('lightboxCaption').textContent = `${title} — ${found.name}`;
-            document.getElementById('lightbox').classList.add('open');
-            return;
-        }
-    }
-}
-
-function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-    document.getElementById('lightboxImg').src = '';
-    document.getElementById('lightboxPdf').src = '';
-    if (currentLightboxBlobUrl) {
-        URL.revokeObjectURL(currentLightboxBlobUrl);
-        currentLightboxBlobUrl = null;
-    }
-}
-
-function openAddModal() {
-    document.getElementById('addModal').classList.add('open');
-}
-
-function closeAddModal() {
-    document.getElementById('addModal').classList.remove('open');
-}
-
-function saveNewItem() {
-    const title = document.getElementById('newTitle').value.trim();
-    if (!title) {
-        alert('예약 항목명을 입력해주세요.');
-        return;
-    }
-    const newItem = {
-        id: `custom_${Date.now()}`,
-        cat: document.getElementById('newCat').value,
-        priority: document.getElementById('newPriority').value,
-        date: document.getElementById('newDate').value.trim() || '일정 미정',
-        city: document.getElementById('newCity').value.trim() || '스페인',
-        title,
-        tip: document.getElementById('newTip').value.trim(),
-        done: false,
-        code: '',
-        memo: '',
-        isCustom: true
-    };
-    state.items.push(newItem);
-    saveItems();
-    renderTable();
-    closeAddModal();
-    document.getElementById('newTitle').value = '';
-    document.getElementById('newDate').value = '';
-    document.getElementById('newCity').value = '';
-    document.getElementById('newTip').value = '';
-    showToast('새 예약 항목이 추가되었습니다');
-}
-
-async function deleteItem(id) {
-    if (!confirm('이 항목을 삭제할까요?')) return;
-    const caps = state.captures[id] || [];
-    for (const c of caps) {
-        await deleteCaptureFromDB(c.id);
-    }
-    delete state.captures[id];
-    state.items = state.items.filter(i => i.id !== id);
-    saveItems();
-    renderTable();
-    showToast('항목이 삭제되었습니다');
-}
-
-async function verifyFilePermission(handle, mode = 'readwrite') {
-    if (!handle) return false;
-    const opts = { mode };
-    if ((await handle.queryPermission(opts)) === 'granted') return true;
-    if ((await handle.requestPermission(opts)) === 'granted') return true;
-    return false;
-}
-
-async function exportBackup(forceNew = false) {
-    const payload = {
-        version: 1,
-        exportedAt: new Date().toISOString(),
-        items: state.items,
-        captures: state.captures
-    };
-    const jsonText = JSON.stringify(payload);
-
-    // Chrome / Edge File System Access API 지원 시 기존 파일에 바로 덮어쓰기
-    if (window.showSaveFilePicker) {
-        try {
-            let handle = forceNew ? null : (backupFileHandle || await loadMeta('backupFileHandle'));
-            if (handle) {
-                const ok = await verifyFilePermission(handle, 'readwrite');
-                if (!ok) handle = null;
-            }
-            if (!handle) {
-                handle = await window.showSaveFilePicker({
-                    suggestedName: 'spain_2027_reservations_backup.json',
-                    types: [{
-                        description: 'JSON 백업 파일',
-                        accept: { 'application/json': ['.json'] }
-                    }]
-                });
-            }
-            const writable = await handle.createWritable();
-            await writable.write(jsonText);
-            await writable.close();
-
-            backupFileHandle = handle;
-            await saveMeta('backupFileHandle', handle);
-            showToast(`백업 파일(${handle.name})에 덮어쓰기 저장되었습니다`);
-            return;
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;
-            console.warn('File System Access API 실패, 일반 다운로드로 전환:', err);
-        }
-    }
-
-    // 미지원 브라우저 폴백: 고정 파일명 다운로드
-    const blob = new Blob([jsonText], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'spain_2027_reservations_backup.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('백업 파일(JSON)을 다운로드했습니다');
-}
-
-async function openBackupPicker() {
-    if (window.showOpenFilePicker) {
-        try {
-            const [handle] = await window.showOpenFilePicker({
-                types: [{
-                    description: 'JSON 백업 파일',
-                    accept: { 'application/json': ['.json'] }
-                }],
-                multiple: false
-            });
-            const file = await handle.getFile();
-            const applied = await applyBackupFile(file);
-            if (applied) {
-                backupFileHandle = handle;
-                await saveMeta('backupFileHandle', handle);
-            }
-            return;
-        } catch (err) {
-            if (err && err.name === 'AbortError') return;
-        }
-    }
-    document.getElementById('importFile').click();
-}
-
-async function applyBackupFile(file) {
-    try {
-        const text = await file.text();
-        const data = JSON.parse(text);
-        if (!Array.isArray(data.items)) throw new Error('잘못된 백업 파일');
-
-        if (!confirm('현재 체크리스트와 캡쳐 데이터를 백업 파일 내용으로 덮어쓸까요?')) return false;
-
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).clear();
-        await new Promise(res => { tx.oncomplete = res; });
-
-        state.items = data.items;
-        state.captures = data.captures || {};
-        for (const list of Object.values(state.captures)) {
-            for (const c of list) {
-                await saveCaptureToDB(c);
-            }
-        }
-        saveItems();
-        renderTable();
-        showToast(`백업(${file.name})을 성공적으로 불러왔습니다`);
-        return true;
-    } catch (err) {
-        alert('백업 파일을 불러오지 못했습니다: ' + err.message);
-        return false;
-    }
-}
-
-async function importBackup(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    await applyBackupFile(file);
-    e.target.value = '';
-}
+// Header & modal buttons
+document.getElementById('addItemBtn').addEventListener('click', () => document.getElementById('addModal').classList.add('open'));
+document.getElementById('cancelAddBtn').addEventListener('click', () => document.getElementById('addModal').classList.remove('open'));
+document.getElementById('saveAddBtn').addEventListener('click', saveNewItem);
+document.getElementById('exportBtn').addEventListener('click', exportJsonBackup);
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+document.getElementById('lightbox').addEventListener('click', (e) => {
+    if (e.target.id === 'lightbox') closeLightbox();
+});
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+    stopListeners();
+    await signOut(auth);
+});
 
 document.getElementById('filterTabs').addEventListener('click', (e) => {
     const btn = e.target.closest('.tab-btn');
@@ -1351,18 +1678,47 @@ document.getElementById('searchInput').addEventListener('input', (e) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
         closeLightbox();
-        closeAddModal();
+        document.getElementById('addModal').classList.remove('open');
     }
 });
 
-(async function init() {
-    await initDB();
-    loadItems();
-    state.captures = await loadAllCapturesFromDB();
-    backupFileHandle = await loadMeta('backupFileHandle');
-    updateProgress();
-    renderTable();
-})();
+// --- Auth handlers ---
+document.getElementById('googleLoginBtn').addEventListener('click', async () => {
+    showAuthError('');
+    try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+    } catch (err) {
+        showAuthError('Google 로그인 실패: ' + (err?.message || err));
+    }
+});
+
+document.getElementById('emailLoginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    showAuthError('');
+    const email = document.getElementById('loginEmail').value.trim();
+    const pw = document.getElementById('loginPassword').value;
+    try {
+        await signInWithEmailAndPassword(auth, email, pw);
+    } catch (err) {
+        showAuthError('이메일 로그인 실패: ' + (err?.message || err));
+    }
+});
+
+onAuthStateChanged(auth, (user) => {
+    state.user = user;
+    if (user) {
+        document.getElementById('authGate').style.display = 'none';
+        document.getElementById('appRoot').style.display = 'block';
+        document.getElementById('userBadge').textContent = `👤 ${user.email || '로그인됨'}`;
+        startListeners();
+    } else {
+        stopListeners();
+        state.items = [];
+        state.attachments = {};
+        document.getElementById('appRoot').style.display = 'none';
+        document.getElementById('authGate').style.display = 'flex';
+    }
+});
 </script>
 </body>
 </html>
