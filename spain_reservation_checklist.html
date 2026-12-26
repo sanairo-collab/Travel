@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 스페인 가족여행 사전 예약 체크리스트</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #eff6ff;
+            --accent: #c2410c;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #cbd5e1;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --warn: #a16207;
+            --warn-bg: #fef9c3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #1d4ed8);
+            color: white;
+            padding: 22px 26px;
+            border-radius: 14px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(30, 58, 138, 0.18);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: #e2e8f0;
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e3a8a;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.78rem;
+            border-radius: 6px;
+        }
+
+        .btn-soft {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-soft:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-danger-soft {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .btn-danger-soft:hover {
+            background: #fecaca;
+        }
+
+        /* Summary & Progress */
+        .summary-panel {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .progress-wrap {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-bar-bg {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #16a34a, #22c55e);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tab-btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: var(--muted);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .search-box {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            width: 210px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+        }
+
+        /* Table Card */
+        .table-card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 980px;
+        }
+
+        thead th {
+            background: #f8fafc;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 12px 10px;
+            text-align: left;
+            border-bottom: 2px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e2e8f0;
+            transition: background 0.15s;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tbody tr.is-done {
+            background: #f0fdf4;
+        }
+
+        tbody tr.is-done .item-title {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        td {
+            padding: 11px 10px;
+            vertical-align: top;
+            font-size: 0.86rem;
+        }
+
+        .check-col {
+            width: 46px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        .row-check {
+            width: 19px;
+            height: 19px;
+            cursor: pointer;
+            accent-color: var(--success);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .badge-essential { background: var(--danger-bg); color: var(--danger); }
+        .badge-recommended { background: var(--warn-bg); color: var(--warn); }
+        .badge-optional { background: #e2e8f0; color: #475569; }
+        .badge-cat { background: var(--primary-light); color: var(--primary); }
+
+        .date-cell {
+            white-space: nowrap;
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.82rem;
+        }
+
+        .city-sub {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 3px;
+        }
+
+        .item-tip {
+            font-size: 0.78rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .input-code {
+            width: 100%;
+            padding: 6px 9px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #0f172a;
+            background: white;
+            outline: none;
+            margin-bottom: 5px;
+        }
+
+        .input-code:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.12);
+        }
+
+        .input-memo {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            color: #475569;
+            background: #f8fafc;
+            outline: none;
+            resize: vertical;
+            min-height: 30px;
+        }
+
+        .input-memo:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        /* Capture thumbnails */
+        .capture-area {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .capture-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .thumb-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .thumb-item {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            background: #f1f5f9;
+        }
+
+        .thumb-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .thumb-pdf {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #fef2f2;
+            color: #b91c1c;
+            padding: 4px;
+            text-align: center;
+        }
+
+        .thumb-pdf-icon {
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: #dc2626;
+            color: white;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-bottom: 3px;
+        }
+
+        .thumb-pdf-name {
+            font-size: 0.62rem;
+            color: #7f1d1d;
+            line-height: 1.15;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .thumb-del {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.78);
+            color: white;
+            border: none;
+            font-size: 11px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumb-del:hover {
+            background: var(--danger);
+        }
+
+        .drop-hint {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.73rem;
+            color: var(--muted);
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .drop-hint.dragover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        /* Modal & Lightbox */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 14px;
+            padding: 22px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .modal-box h2 {
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            color: #0f172a;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #334155;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 0.88rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 92vw;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lightbox-content img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            background: white;
+        }
+
+        .lightbox-content iframe {
+            width: 85vw;
+            height: 80vh;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            background: white;
+        }
+
+        .lightbox-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .lightbox-caption {
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 2000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            header { background: #1e3a8a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .no-print { display: none !important; }
+            .table-card { box-shadow: none; }
+            table { min-width: 100%; font-size: 11px; }
+            .drop-hint, .capture-actions, .thumb-del { display: none !important; }
+            .input-code, .input-memo { border: none; padding: 2px 0; background: transparent; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <h1>🇪🇸 2027 스페인 가족여행 사전 예약 체크리스트</h1>
+            <p>2027.02.13(토) ~ 02.25(목) · 예약번호, 메모, 티켓 캡쳐 및 PDF 바우처를 브라우저에 자동 저장합니다</p>
+        </div>
+        <div class="header-actions no-print">
+            <button class="btn btn-white" onclick="openAddModal()">➕ 항목 추가</button>
+            <button class="btn btn-outline" onclick="exportBackup(false)" title="연결된 JSON 파일에 덮어쓰기 저장">💾 백업 저장 (덮어쓰기)</button>
+            <button class="btn btn-outline" onclick="exportBackup(true)" title="새 JSON 파일 경로 지정">📄 다른 이름으로 저장</button>
+            <button class="btn btn-outline" onclick="openBackupPicker()">📂 백업 불러오기</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+            <button class="btn btn-outline" onclick="window.print()">🖨️ 인쇄</button>
+        </div>
+    </header>
+
+    <div class="summary-panel no-print">
+        <div class="progress-wrap">
+            <div class="progress-label">
+                <span>예약 진행률</span>
+                <span id="progressText">0 / 0 완료 (0%)</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+            <button class="tab-btn active" data-filter="all">전체</button>
+            <button class="tab-btn" data-filter="관광·공연">관광·공연</button>
+            <button class="tab-btn" data-filter="교통">장거리 교통</button>
+            <button class="tab-btn" data-filter="숙박">숙박</button>
+            <button class="tab-btn" data-filter="기타">기타</button>
+            <button class="tab-btn" data-filter="pending">미완료만</button>
+        </div>
+
+        <input type="text" class="search-box" id="searchInput" placeholder="항목, 도시, 예약번호 검색...">
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th class="check-col">완료</th>
+                    <th style="width: 95px;">구분 / 우선</th>
+                    <th style="width: 115px;">일정 / 도시</th>
+                    <th style="width: 260px;">예약 항목 및 핵심 팁</th>
+                    <th style="width: 220px;">예약번호 / 확인코드 & 메모</th>
+                    <th style="width: 230px;">캡쳐 / PDF 바우처 등록 (드래그·붙여넣기)</th>
+                    <th class="no-print" style="width: 56px; text-align:center;">관리</th>
+                </tr>
+            </thead>
+            <tbody id="checklistBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 항목 추가 모달 -->
+<div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+        <h2>➕ 새 예약 항목 추가</h2>
+        <div class="form-group">
+            <label>구분</label>
+            <select id="newCat">
+                <option value="관광·공연">관광·공연</option>
+                <option value="교통">교통</option>
+                <option value="숙박">숙박</option>
+                <option value="기타">기타</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>중요도</label>
+            <select id="newPriority">
+                <option value="필수">필수</option>
+                <option value="권장">권장</option>
+                <option value="선택">선택</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>날짜 · 시간</label>
+            <input type="text" id="newDate" placeholder="예: 2/19 (금) 19:00">
+        </div>
+        <div class="form-group">
+            <label>도시</label>
+            <input type="text" id="newCity" placeholder="예: 그라나다">
+        </div>
+        <div class="form-group">
+            <label>예약 항목명</label>
+            <input type="text" id="newTitle" placeholder="예: 알바이신 레스토랑 예약">
+        </div>
+        <div class="form-group">
+            <label>참고 팁 (선택)</label>
+            <textarea id="newTip" rows="2" placeholder="예약 시 확인할 사항을 적어주세요"></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-soft" onclick="closeAddModal()">취소</button>
+            <button class="btn btn-primary" onclick="saveNewItem()">추가하기</button>
+        </div>
+    </div>
+</div>
+
+<!-- 이미지 / PDF 확대 라이트박스 -->
+<div class="modal-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-content">
+        <img id="lightboxImg" src="" alt="예약 캡쳐 확대" style="display:none;">
+        <iframe id="lightboxPdf" src="" title="PDF 바우처 미리보기" style="display:none;"></iframe>
+        <div class="lightbox-caption" id="lightboxCaption"></div>
+        <div class="lightbox-actions">
+            <a id="lightboxDownload" class="btn btn-primary" href="#" download style="display:none; text-decoration:none;">⬇️ 다운로드</a>
+            <button class="btn btn-white" onclick="closeLightbox()">닫기</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast">저장되었습니다</div>
+
+<script>
+const DEFAULT_ITEMS = [
+    // 기타 / 항공
+    { id: 'air_intl', cat: '기타', priority: '필수', date: '2/13 ~ 2/25', city: '마드리드 In/Out', title: '국제선 왕복 항공권', tip: 'In 2/13 19:25 도착 / Out 2/25 21:25 출발 (여권 유효기간 6개월+ 확인)' },
+    { id: 'sim_card', cat: '기타', priority: '필수', date: '출국 전', city: '전 구간', title: '유럽 유심(USIM) / e-SIM', tip: '사전 구매 및 개통 방법 확인 (보조배터리 기내 휴대)' },
+
+    // 숙박
+    { id: 'hotel_mad1', cat: '숙박', priority: '필수', date: '2/13~15 (2박)', city: '마드리드', title: '마드리드 1차 숙소 (아토차역/솔 인근)', tip: '성인 2 + 아동 1(3인 정원, 침대 2개+) 검색 필수. 마지막 1박과 동일 숙소 및 짐 보관 문의 권장' },
+    { id: 'hotel_sev', cat: '숙박', priority: '필수', date: '2/15~18 (3박)', city: '세비야', title: '세비야 숙소 (산타크루스 인근)', tip: '레이 알폰소 엑스, 프티 팰리스 등 트리플/패밀리룸 3인 정원 확인' },
+    { id: 'hotel_gra', cat: '숙박', priority: '필수', date: '2/18~20 (2박)', city: '그라나다', title: '그라나다 숙소 (대성당/누에바 광장 인근)', tip: '몬하스 델 카르멘, 안나카프리 등 전용 트리플룸 확인' },
+    { id: 'hotel_bcn', cat: '숙박', priority: '필수', date: '2/20~24 (4박)', city: '바르셀로나', title: '바르셀로나 숙소 (카탈루냐 광장 인근)', tip: 'H10 메트로폴리탄(Classic Superior Triple 필수), HCC 몽블랑 등 4박 조건 확인' },
+    { id: 'hotel_mad2', cat: '숙박', priority: '필수', date: '2/24~25 (1박)', city: '마드리드', title: '마드리드 2차 숙소 (귀국 전날)', tip: '1차 숙소와 동일 숙소 권장 (중간 짐 보관 연계)' },
+
+    // 장거리 교통
+    { id: 'tr_mad_sev', cat: '교통', priority: '필수', date: '2/15 (월) 09:30', city: '마드리드 → 세비야', title: '고속열차 (Renfe AVE / Iryo)', tip: '아토차역 출발 → 산타 후스타역 도착. 2~3개월 전 오픈 시 즉시 예매' },
+    { id: 'tr_sev_gra', cat: '교통', priority: '필수', date: '2/18 (목) 09:00', city: '세비야 → 그라나다', title: '기차 (Renfe Avant) 또는 ALSA 버스', tip: '기차는 하루 4편뿐이므로 오픈 시 빠른 예매 (매진 시 ALSA 우등버스)' },
+    { id: 'tr_gra_bcn', cat: '교통', priority: '필수', date: '2/20 (토) 10:00', city: '그라나다 → 바르셀로나', title: '국내선 항공 (부엘링 Vueling 직항)', tip: '기본 운임은 기내 배낭만 포함 → 위탁 수하물(20~25kg) 2개 옵션 추가 결제' },
+    { id: 'tr_bcn_mad', cat: '교통', priority: '필수', date: '2/24 (수) 09:30', city: '바르셀로나 → 마드리드', title: '고속열차 (Iryo / Ouigo / Renfe)', tip: '산츠역 → 아토차역 직행. 좌석 넓고 쾌적한 Iryo(이리요) 추천' },
+
+    // 관광지 & 공연
+    { id: 'tour_palacio', cat: '관광·공연', priority: '필수', date: '2/14 (일) 10:00', city: '마드리드', title: '마드리드 왕궁', tip: '공식 사이트 시간대 티켓 예매 필수 (일요일 대기줄 방지)' },
+    { id: 'tour_alcazar', cat: '관광·공연', priority: '필수', date: '2/16 (화) 10:00', city: '세비야', title: '세비야 알카사르 (왕궁)', tip: '공식 사이트 사전 예약 필수, 지정 입장 시간 엄수' },
+    { id: 'tour_flamenco', cat: '관광·공연', priority: '선택', date: '2/16 (화) 19:30', city: '세비야', title: '정통 플라멩코 공연', tip: '플라멩코 박물관 또는 라 카르보네리아 등 사전 예약 권장' },
+    { id: 'tour_sev_cath', cat: '관광·공연', priority: '필수', date: '2/17 (수) 15:00', city: '세비야', title: '세비야 대성당 & 히랄다 탑', tip: '공식 사이트 사전 예매 필수 (히랄다 탑 포함권 권장)' },
+    { id: 'tour_gra_cath', cat: '관광·공연', priority: '권장', date: '2/18 (목) 14:00', city: '그라나다', title: '그라나다 대성당 & 왕실 예배당', tip: '온라인 사전 예매 권장' },
+    { id: 'tour_alhambra', cat: '관광·공연', priority: '필수', date: '2/19 (금) 09:30', city: '그라나다', title: '알함브라 궁전 (나스르 궁전)', tip: '★최우선 예약★ 2~3개월 전 공식 사이트 예매. 지정 시간 1분 지연 시 입장 불가, 여권 원본 필수' },
+    { id: 'tour_batllo', cat: '관광·공연', priority: '필수', date: '2/21 (일) 10:00', city: '바르셀로나', title: '카사 바트요', tip: '온라인 사전 예약 필수 (몰입형 AR 비디오 가이드 포함)' },
+    { id: 'tour_mila', cat: '관광·공연', priority: '권장', date: '2/21 (일) 12:00', city: '바르셀로나', title: '카사 밀라 (라 페드레라)', tip: '온라인 사전 예매 권장' },
+    { id: 'tour_sagrada', cat: '관광·공연', priority: '필수', date: '2/22 (월) 10:30', city: '바르셀로나', title: '사그라다 파밀리아 성당', tip: '공식 앱/사이트 사전 예매 필수 (타워 포함 여부 및 한국어 오디오 가이드 확인)' },
+    { id: 'tour_guell', cat: '관광·공연', priority: '필수', date: '2/22 (월) 15:30', city: '바르셀로나', title: '구엘 공원', tip: '시간당 인원 제한으로 사전 예매 필수' },
+    { id: 'tour_picasso', cat: '관광·공연', priority: '권장', date: '2/23 (화) 13:00', city: '바르셀로나', title: '피카소 미술관', tip: '방문 시 온라인 사전 예매 권장' },
+    { id: 'tour_prado', cat: '관광·공연', priority: '선택', date: '2/25 (목) 10:30', city: '마드리드', title: '프라도 미술관', tip: '관람 선택 시 사전 예매 권장' }
+];
+
+const STORAGE_KEY = 'spain_2027_reservation_items_v1';
+const DB_NAME = 'Spain2027ReservationDB';
+const STORE_NAME = 'captures';
+const META_STORE_NAME = 'meta';
+
+let db = null;
+let backupFileHandle = null;
+let state = {
+    items: [],
+    filter: 'all',
+    search: '',
+    captures: {} // { itemId: [ { id, name, dataUrl } ] }
+};
+let activePasteItemId = null;
+
+// IndexedDB 초기화 (대용량 캡쳐 이미지 및 백업 파일 핸들 안전 저장)
+function initDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 2);
+        req.onupgradeneeded = (e) => {
+            const database = e.target.result;
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+                database.createObjectStore(STORE_NAME, { keyPath: 'id' });
+            }
+            if (!database.objectStoreNames.contains(META_STORE_NAME)) {
+                database.createObjectStore(META_STORE_NAME, { keyPath: 'key' });
+            }
+        };
+        req.onsuccess = (e) => {
+            db = e.target.result;
+            resolve(db);
+        };
+        req.onerror = (e) => reject(e);
+    });
+}
+
+function saveMeta(key, value) {
+    return new Promise((resolve) => {
+        if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return resolve();
+        const tx = db.transaction(META_STORE_NAME, 'readwrite');
+        tx.objectStore(META_STORE_NAME).put({ key, value });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+    });
+}
+
+function loadMeta(key) {
+    return new Promise((resolve) => {
+        if (!db || !db.objectStoreNames.contains(META_STORE_NAME)) return resolve(null);
+        const tx = db.transaction(META_STORE_NAME, 'readonly');
+        const req = tx.objectStore(META_STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result ? req.result.value : null);
+        req.onerror = () => resolve(null);
+    });
+}
+
+function loadAllCapturesFromDB() {
+    return new Promise((resolve) => {
+        if (!db) return resolve({});
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => {
+            const grouped = {};
+            for (const row of req.result) {
+                if (!grouped[row.itemId]) grouped[row.itemId] = [];
+                grouped[row.itemId].push(row);
+            }
+            resolve(grouped);
+        };
+        req.onerror = () => resolve({});
+    });
+}
+
+function saveCaptureToDB(captureObj) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(captureObj);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e);
+    });
+}
+
+function deleteCaptureFromDB(captureId) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(captureId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e);
+    });
+}
+
+function loadItems() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+        try {
+            state.items = JSON.parse(saved);
+            let migrated = false;
+            const sevIdx = state.items.findIndex(it => it.id === 'tour_sev_cath');
+            if (sevIdx !== -1 && state.items[sevIdx].date === '2/15 (월) 14:30') {
+                state.items[sevIdx].date = '2/17 (수) 15:00';
+                const flamIdx = state.items.findIndex(it => it.id === 'tour_flamenco');
+                if (flamIdx !== -1 && sevIdx < flamIdx) {
+                    const [sevItem] = state.items.splice(sevIdx, 1);
+                    state.items.splice(flamIdx, 0, sevItem);
+                }
+                migrated = true;
+            }
+            if (migrated) saveItems();
+            return;
+        } catch (e) {}
+    }
+    state.items = DEFAULT_ITEMS.map(it => ({
+        ...it,
+        done: false,
+        code: '',
+        memo: '',
+        isCustom: false
+    }));
+    saveItems();
+}
+
+function saveItems() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+    updateProgress();
+}
+
+function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+}
+
+function updateProgress() {
+    const total = state.items.length;
+    const done = state.items.filter(i => i.done).length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+    document.getElementById('progressFill').style.width = `${pct}%`;
+}
+
+function getPriorityBadge(p) {
+    if (p === '필수') return '<span class="badge badge-essential">필수</span>';
+    if (p === '권장') return '<span class="badge badge-recommended">권장</span>';
+    return '<span class="badge badge-optional">선택</span>';
+}
+
+function escapeHtml(str) {
+    return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function renderTable() {
+    const tbody = document.getElementById('checklistBody');
+    const q = state.search.trim().toLowerCase();
+
+    const filtered = state.items.filter(item => {
+        if (state.filter === 'pending' && item.done) return false;
+        if (state.filter !== 'all' && state.filter !== 'pending' && item.cat !== state.filter) return false;
+        if (q) {
+            const hay = `${item.title} ${item.city} ${item.date} ${item.code} ${item.memo} ${item.tip}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:#64748b;">조건에 맞는 항목이 없습니다.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map(item => {
+        const caps = state.captures[item.id] || [];
+        const thumbsHtml = caps.map(c => {
+            const isPdf = isPdfAttachment(c);
+            const inner = isPdf
+                ? `<div class="thumb-pdf"><span class="thumb-pdf-icon">PDF</span><span class="thumb-pdf-name">${escapeHtml(c.name)}</span></div>`
+                : `<img src="${c.dataUrl}" alt="${escapeHtml(c.name)}">`;
+            return `
+            <div class="thumb-item" onclick="openLightbox('${c.id}', '${escapeHtml(item.title)}')" title="${escapeHtml(c.name)}">
+                ${inner}
+                <button class="thumb-del no-print" onclick="event.stopPropagation(); removeCapture('${item.id}', '${c.id}')" title="첨부 삭제">×</button>
+            </div>`;
+        }).join('');
+
+        return `
+        <tr class="${item.done ? 'is-done' : ''}" data-id="${item.id}" onmouseenter="activePasteItemId='${item.id}'">
+            <td class="check-col">
+                <input type="checkbox" class="row-check" ${item.done ? 'checked' : ''} onchange="toggleDone('${item.id}', this.checked)">
+            </td>
+            <td>
+                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                    <span class="badge badge-cat">${escapeHtml(item.cat)}</span>
+                    ${getPriorityBadge(item.priority)}
+                </div>
+            </td>
+            <td class="date-cell">
+                ${escapeHtml(item.date)}
+                <span class="city-sub">${escapeHtml(item.city)}</span>
+            </td>
+            <td>
+                <div class="item-title">${escapeHtml(item.title)}</div>
+                <div class="item-tip">${escapeHtml(item.tip)}</div>
+            </td>
+            <td>
+                <input type="text" class="input-code" placeholder="예약번호 / 확인코드 입력" value="${escapeHtml(item.code)}"
+                    oninput="updateField('${item.id}', 'code', this.value)">
+                <textarea class="input-memo" rows="1" placeholder="예약처, 결제금액, 시간 등 메모"
+                    oninput="updateField('${item.id}', 'memo', this.value)">${escapeHtml(item.memo)}</textarea>
+            </td>
+            <td>
+                <div class="capture-area">
+                    <div class="capture-actions no-print">
+                        <label class="btn btn-sm btn-soft" style="cursor:pointer;">
+                            📎 이미지 / PDF 첨부
+                            <input type="file" accept="image/*,application/pdf,.pdf" multiple style="display:none" onchange="handleFiles(event, '${item.id}')">
+                        </label>
+                        <button class="btn btn-sm btn-soft" onclick="focusPaste('${item.id}')" title="클립보드 캡쳐 붙여넣기">📋 Ctrl+V</button>
+                    </div>
+                    <div class="thumb-list">${thumbsHtml}</div>
+                    <div class="drop-hint no-print"
+                        ondragover="event.preventDefault(); this.classList.add('dragover')"
+                        ondragleave="this.classList.remove('dragover')"
+                        ondrop="handleDrop(event, '${item.id}', this)">
+                        ${caps.length ? `총 ${caps.length}개 등록됨 (클릭하여 보기)` : '이미지·PDF 드래그 또는 Ctrl+V'}
+                    </div>
+                </div>
+            </td>
+            <td class="no-print" style="text-align:center; vertical-align:middle;">
+                ${item.isCustom
+                    ? `<button class="btn btn-sm btn-danger-soft" onclick="deleteItem('${item.id}')" title="항목 삭제">삭제</button>`
+                    : `<span style="font-size:0.75rem; color:#94a3b8;">기본</span>`
+                }
+            </td>
+        </tr>`;
+    }).join('');
+}
+
+function toggleDone(id, checked) {
+    const item = state.items.find(i => i.id === id);
+    if (!item) return;
+    item.done = checked;
+    saveItems();
+    renderTable();
+}
+
+function updateField(id, field, value) {
+    const item = state.items.find(i => i.id === id);
+    if (!item) return;
+    item[field] = value;
+    clearTimeout(window._saveTimer);
+    window._saveTimer = setTimeout(() => {
+        saveItems();
+        showToast('자동 저장되었습니다');
+    }, 350);
+}
+
+function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
+}
+
+function isPdfAttachment(c) {
+    if (!c) return false;
+    if (c.mimeType === 'application/pdf') return true;
+    if (typeof c.dataUrl === 'string' && c.dataUrl.startsWith('data:application/pdf')) return true;
+    if (typeof c.name === 'string' && c.name.toLowerCase().endsWith('.pdf')) return true;
+    return false;
+}
+
+function isSupportedFile(file) {
+    if (!file) return false;
+    if (file.type && (file.type.startsWith('image/') || file.type === 'application/pdf')) return true;
+    return /\.pdf$/i.test(file.name || '');
+}
+
+async function addImageFiles(itemId, fileList) {
+    const files = Array.from(fileList).filter(isSupportedFile);
+    if (!files.length) {
+        showToast('이미지 또는 PDF 파일만 등록할 수 있습니다');
+        return;
+    }
+
+    if (!state.captures[itemId]) state.captures[itemId] = [];
+    for (const file of files) {
+        const dataUrl = await fileToDataUrl(file);
+        const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+        const cap = {
+            id: `cap_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            itemId,
+            name: file.name || (isPdf ? 'voucher.pdf' : 'capture.png'),
+            mimeType: isPdf ? 'application/pdf' : (file.type || 'image/png'),
+            dataUrl
+        };
+        await saveCaptureToDB(cap);
+        state.captures[itemId].push(cap);
+    }
+    renderTable();
+    showToast(`첨부파일 ${files.length}개가 등록되었습니다`);
+}
+
+function handleFiles(e, itemId) {
+    addImageFiles(itemId, e.target.files);
+    e.target.value = '';
+}
+
+function handleDrop(e, itemId, el) {
+    e.preventDefault();
+    el.classList.remove('dragover');
+    if (e.dataTransfer && e.dataTransfer.files) {
+        addImageFiles(itemId, e.dataTransfer.files);
+    }
+}
+
+function focusPaste(itemId) {
+    activePasteItemId = itemId;
+    showToast('이제 Ctrl+V를 눌러 클립보드 캡쳐를 붙여넣으세요');
+}
+
+document.addEventListener('paste', (e) => {
+    if (!activePasteItemId) return;
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') {
+        const items = e.clipboardData && e.clipboardData.items;
+        const hasImage = items && Array.from(items).some(it => it.type.startsWith('image/'));
+        if (!hasImage) return;
+    }
+    const items = e.clipboardData && e.clipboardData.items;
+    if (!items) return;
+    const files = [];
+    for (const it of items) {
+        if (it.type.startsWith('image/')) {
+            const f = it.getAsFile();
+            if (f) files.push(f);
+        }
+    }
+    if (files.length) {
+        e.preventDefault();
+        addImageFiles(activePasteItemId, files);
+    }
+});
+
+async function removeCapture(itemId, captureId) {
+    if (!confirm('이 캡쳐 이미지를 삭제할까요?')) return;
+    await deleteCaptureFromDB(captureId);
+    state.captures[itemId] = (state.captures[itemId] || []).filter(c => c.id !== captureId);
+    renderTable();
+    showToast('캡쳐가 삭제되었습니다');
+}
+
+let currentLightboxBlobUrl = null;
+
+function dataUrlToBlobUrl(dataUrl) {
+    const parts = dataUrl.split(',');
+    const mimeMatch = parts[0].match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+    const bstr = atob(parts[1]);
+    let n = bstr.length;
+    const u8arr = new Uint8Array(n);
+    while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+    }
+    return URL.createObjectURL(new Blob([u8arr], { type: mime }));
+}
+
+function openLightbox(captureId, title) {
+    for (const list of Object.values(state.captures)) {
+        const found = list.find(c => c.id === captureId);
+        if (found) {
+            if (currentLightboxBlobUrl) {
+                URL.revokeObjectURL(currentLightboxBlobUrl);
+                currentLightboxBlobUrl = null;
+            }
+            const imgEl = document.getElementById('lightboxImg');
+            const pdfEl = document.getElementById('lightboxPdf');
+            const dlEl = document.getElementById('lightboxDownload');
+
+            if (isPdfAttachment(found)) {
+                currentLightboxBlobUrl = dataUrlToBlobUrl(found.dataUrl);
+                imgEl.style.display = 'none';
+                imgEl.src = '';
+                pdfEl.src = currentLightboxBlobUrl;
+                pdfEl.style.display = 'block';
+                dlEl.href = currentLightboxBlobUrl;
+                dlEl.download = found.name || 'voucher.pdf';
+                dlEl.style.display = 'inline-flex';
+            } else {
+                pdfEl.style.display = 'none';
+                pdfEl.src = '';
+                imgEl.src = found.dataUrl;
+                imgEl.style.display = 'block';
+                dlEl.href = found.dataUrl;
+                dlEl.download = found.name || 'capture.png';
+                dlEl.style.display = 'inline-flex';
+            }
+
+            document.getElementById('lightboxCaption').textContent = `${title} — ${found.name}`;
+            document.getElementById('lightbox').classList.add('open');
+            return;
+        }
+    }
+}
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.getElementById('lightboxImg').src = '';
+    document.getElementById('lightboxPdf').src = '';
+    if (currentLightboxBlobUrl) {
+        URL.revokeObjectURL(currentLightboxBlobUrl);
+        currentLightboxBlobUrl = null;
+    }
+}
+
+function openAddModal() {
+    document.getElementById('addModal').classList.add('open');
+}
+
+function closeAddModal() {
+    document.getElementById('addModal').classList.remove('open');
+}
+
+function saveNewItem() {
+    const title = document.getElementById('newTitle').value.trim();
+    if (!title) {
+        alert('예약 항목명을 입력해주세요.');
+        return;
+    }
+    const newItem = {
+        id: `custom_${Date.now()}`,
+        cat: document.getElementById('newCat').value,
+        priority: document.getElementById('newPriority').value,
+        date: document.getElementById('newDate').value.trim() || '일정 미정',
+        city: document.getElementById('newCity').value.trim() || '스페인',
+        title,
+        tip: document.getElementById('newTip').value.trim(),
+        done: false,
+        code: '',
+        memo: '',
+        isCustom: true
+    };
+    state.items.push(newItem);
+    saveItems();
+    renderTable();
+    closeAddModal();
+    document.getElementById('newTitle').value = '';
+    document.getElementById('newDate').value = '';
+    document.getElementById('newCity').value = '';
+    document.getElementById('newTip').value = '';
+    showToast('새 예약 항목이 추가되었습니다');
+}
+
+async function deleteItem(id) {
+    if (!confirm('이 항목을 삭제할까요?')) return;
+    const caps = state.captures[id] || [];
+    for (const c of caps) {
+        await deleteCaptureFromDB(c.id);
+    }
+    delete state.captures[id];
+    state.items = state.items.filter(i => i.id !== id);
+    saveItems();
+    renderTable();
+    showToast('항목이 삭제되었습니다');
+}
+
+async function verifyFilePermission(handle, mode = 'readwrite') {
+    if (!handle) return false;
+    const opts = { mode };
+    if ((await handle.queryPermission(opts)) === 'granted') return true;
+    if ((await handle.requestPermission(opts)) === 'granted') return true;
+    return false;
+}
+
+async function exportBackup(forceNew = false) {
+    const payload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        items: state.items,
+        captures: state.captures
+    };
+    const jsonText = JSON.stringify(payload);
+
+    // Chrome / Edge File System Access API 지원 시 기존 파일에 바로 덮어쓰기
+    if (window.showSaveFilePicker) {
+        try {
+            let handle = forceNew ? null : (backupFileHandle || await loadMeta('backupFileHandle'));
+            if (handle) {
+                const ok = await verifyFilePermission(handle, 'readwrite');
+                if (!ok) handle = null;
+            }
+            if (!handle) {
+                handle = await window.showSaveFilePicker({
+                    suggestedName: 'spain_2027_reservations_backup.json',
+                    types: [{
+                        description: 'JSON 백업 파일',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+            }
+            const writable = await handle.createWritable();
+            await writable.write(jsonText);
+            await writable.close();
+
+            backupFileHandle = handle;
+            await saveMeta('backupFileHandle', handle);
+            showToast(`백업 파일(${handle.name})에 덮어쓰기 저장되었습니다`);
+            return;
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            console.warn('File System Access API 실패, 일반 다운로드로 전환:', err);
+        }
+    }
+
+    // 미지원 브라우저 폴백: 고정 파일명 다운로드
+    const blob = new Blob([jsonText], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'spain_2027_reservations_backup.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('백업 파일(JSON)을 다운로드했습니다');
+}
+
+async function openBackupPicker() {
+    if (window.showOpenFilePicker) {
+        try {
+            const [handle] = await window.showOpenFilePicker({
+                types: [{
+                    description: 'JSON 백업 파일',
+                    accept: { 'application/json': ['.json'] }
+                }],
+                multiple: false
+            });
+            const file = await handle.getFile();
+            const applied = await applyBackupFile(file);
+            if (applied) {
+                backupFileHandle = handle;
+                await saveMeta('backupFileHandle', handle);
+            }
+            return;
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+        }
+    }
+    document.getElementById('importFile').click();
+}
+
+async function applyBackupFile(file) {
+    try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data.items)) throw new Error('잘못된 백업 파일');
+
+        if (!confirm('현재 체크리스트와 캡쳐 데이터를 백업 파일 내용으로 덮어쓸까요?')) return false;
+
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).clear();
+        await new Promise(res => { tx.oncomplete = res; });
+
+        state.items = data.items;
+        state.captures = data.captures || {};
+        for (const list of Object.values(state.captures)) {
+            for (const c of list) {
+                await saveCaptureToDB(c);
+            }
+        }
+        saveItems();
+        renderTable();
+        showToast(`백업(${file.name})을 성공적으로 불러왔습니다`);
+        return true;
+    } catch (err) {
+        alert('백업 파일을 불러오지 못했습니다: ' + err.message);
+        return false;
+    }
+}
+
+async function importBackup(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    await applyBackupFile(file);
+    e.target.value = '';
+}
+
+document.getElementById('filterTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.filter = btn.dataset.filter;
+    renderTable();
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+    state.search = e.target.value;
+    renderTable();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        closeLightbox();
+        closeAddModal();
+    }
+});
+
+(async function init() {
+    await initDB();
+    loadItems();
+    state.captures = await loadAllCapturesFromDB();
+    backupFileHandle = await loadMeta('backupFileHandle');
+    updateProgress();
+    renderTable();
+})();
+</script>
+</body>
+</html>
