@@ -1058,20 +1058,32 @@ async function seedDefaultItemsIfNeeded() {
         showToast('기본 예약 체크리스트가 초기화되었습니다');
     } catch (err) {
         console.error('Seed error:', err);
-        handleFirestoreError(err);
+        handleFirestoreError(err, '기본 일정 저장(seed)');
     } finally {
         seedingDefaults = false;
     }
 }
 
-function handleFirestoreError(err) {
-    if (err && err.code === 'permission-denied') {
-        document.getElementById('permissionBanner').classList.add('show');
+function handleFirestoreError(err, step = '요청') {
+    console.error(`[Firebase Error - ${step}]`, err);
+    const banner = document.getElementById('permissionBanner');
+    const u = state.user;
+    const providerEmail = u?.providerData?.[0]?.email || '';
+    const providerId = u?.providerData?.[0]?.providerId || (u?.isAnonymous ? 'anonymous' : 'unknown');
+    const email = u?.email || state.tokenEmail || providerEmail || '(이메일 없음)';
+    const code = err?.code || 'unknown';
+    const msg = err?.message || 'Firebase 연결 실패';
+
+    if (code === 'permission-denied') {
+        banner.innerHTML = `⚠️ <strong>권한 거부 (${escapeHtml(step)})</strong> — 프로젝트: <code>${escapeHtml(firebaseConfig.projectId)}</code> · 로그인: <code>${escapeHtml(email)}</code> (방식: <code>${escapeHtml(providerId)}</code>)<br><span style="font-weight:400; font-size:0.8rem;">오류 상세: ${escapeHtml(msg)}</span>`;
+        banner.classList.add('show');
         setSyncStatus('🔒 권한 없음');
-        showToast('접근 권한이 없는 계정입니다');
+        showToast(`권한 없음 (${step})`);
     } else {
+        banner.innerHTML = `⚠️ <strong>연결 오류 (${escapeHtml(step)})</strong> — <code>${escapeHtml(code)}</code>: ${escapeHtml(msg)}`;
+        banner.classList.add('show');
         setSyncStatus('⚠️ 연결 오류');
-        showToast('오류: ' + (err?.message || 'Firebase 연결 실패'));
+        showToast('오류: ' + msg);
     }
 }
 
@@ -1097,7 +1109,7 @@ function startListeners() {
         updateProgress();
         renderTablePreserveFocus();
         setSyncStatus('🟢 실시간 동기화 중');
-    }, handleFirestoreError);
+    }, (err) => handleFirestoreError(err, 'items 읽기'));
 
     unsubAttachments = onSnapshot(collection(db, ATTACHMENTS_COLLECTION), (snap) => {
         const grouped = {};
@@ -1109,7 +1121,7 @@ function startListeners() {
         Object.values(grouped).forEach(arr => arr.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)));
         state.attachments = grouped;
         renderTablePreserveFocus();
-    }, handleFirestoreError);
+    }, (err) => handleFirestoreError(err, 'attachments 읽기'));
 }
 
 // --- Rendering (focus-safe while typing) ---
@@ -1229,7 +1241,7 @@ async function toggleDone(id, checked) {
         });
         setSyncStatus('🟢 실시간 동기화 중');
     } catch (err) {
-        handleFirestoreError(err);
+        handleFirestoreError(err, '체크 변경');
     }
 }
 
@@ -1250,7 +1262,7 @@ function scheduleFieldUpdate(id, field, value) {
             setSyncStatus('🟢 실시간 동기화 중');
             showToast('저장되었습니다');
         } catch (err) {
-            handleFirestoreError(err);
+            handleFirestoreError(err, '내용 저장');
         }
     }, 550);
 }
@@ -1383,7 +1395,7 @@ async function uploadFiles(itemId, fileList) {
         }
     } catch (err) {
         console.error('Upload error:', err);
-        handleFirestoreError(err);
+        handleFirestoreError(err, '파일 업로드');
     }
 }
 
@@ -1414,7 +1426,7 @@ async function removeAttachment(itemId, attId) {
         setSyncStatus('🟢 실시간 동기화 중');
         showToast('첨부파일이 삭제되었습니다');
     } catch (err) {
-        handleFirestoreError(err);
+        handleFirestoreError(err, '첨부 삭제');
     }
 }
 
@@ -1451,7 +1463,7 @@ async function saveNewItem() {
         setSyncStatus('🟢 실시간 동기화 중');
         showToast('새 예약 항목이 추가되었습니다');
     } catch (err) {
-        handleFirestoreError(err);
+        handleFirestoreError(err, '항목 추가');
     }
 }
 
@@ -1467,7 +1479,7 @@ async function deleteItem(id) {
         setSyncStatus('🟢 실시간 동기화 중');
         showToast('항목이 삭제되었습니다');
     } catch (err) {
-        handleFirestoreError(err);
+        handleFirestoreError(err, '항목 삭제');
     }
 }
 
@@ -1526,7 +1538,7 @@ async function openLightbox(attId, title) {
                 document.getElementById('lightbox').classList.add('open');
             } catch (err) {
                 console.error(err);
-                handleFirestoreError(err);
+                handleFirestoreError(err, '파일 열기');
             }
             return;
         }
@@ -1686,7 +1698,10 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('googleLoginBtn').addEventListener('click', async () => {
     showAuthError('');
     try {
-        await signInWithPopup(auth, new GoogleAuthProvider());
+        const provider = new GoogleAuthProvider();
+        provider.addScope('email');
+        provider.setCustomParameters({ prompt: 'select_account' });
+        await signInWithPopup(auth, provider);
     } catch (err) {
         showAuthError('Google 로그인 실패: ' + (err?.message || err));
     }
@@ -1704,12 +1719,26 @@ document.getElementById('emailLoginForm').addEventListener('submit', async (e) =
     }
 });
 
-onAuthStateChanged(auth, (user) => {
+onAuthStateChanged(auth, async (user) => {
+    // 같은 Firebase 프로젝트(stock-game-768)의 기존 익명 세션이 자동 복원된 경우 로그아웃 후 로그인 화면 표시
+    if (user && user.isAnonymous) {
+        stopListeners();
+        await signOut(auth);
+        return;
+    }
+
     state.user = user;
+    state.tokenEmail = '';
     if (user) {
+        try {
+            const tokenRes = await user.getIdTokenResult();
+            state.tokenEmail = tokenRes?.claims?.email || '';
+        } catch (e) {}
+
+        const displayEmail = user.email || state.tokenEmail || user.providerData?.[0]?.email || '이메일 없음';
         document.getElementById('authGate').style.display = 'none';
         document.getElementById('appRoot').style.display = 'block';
-        document.getElementById('userBadge').textContent = `👤 ${user.email || '로그인됨'}`;
+        document.getElementById('userBadge').textContent = `👤 ${displayEmail}`;
         startListeners();
     } else {
         stopListeners();
