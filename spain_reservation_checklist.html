@@ -1026,7 +1026,7 @@ const MAX_FILE_BYTES = 5 * 1024 * 1024; // 파일당 최대 5MB
 const blobCache = new Map(); // attId -> { url, mimeType }
 
 const DEFAULT_ITEMS = [
-    { id: 'air_intl', cat: '기타', priority: '필수', date: '2/13 ~ 2/25', city: '마드리드 In/Out', title: '국제선 왕복 항공권', tip: 'In 2/13 19:25 도착 / Out 2/25 21:25 출발 (여권 유효기간 6개월+ 확인)' },
+    { id: 'air_intl', cat: '교통', priority: '필수', date: '2/13 ~ 2/25', city: '마드리드 In/Out', title: '국제선 왕복 항공권', tip: 'In 2/13 19:25 도착 / Out 2/25 21:25 출발 (여권 유효기간 6개월+ 확인)' },
     { id: 'sim_card', cat: '기타', priority: '필수', date: '출국 전', city: '전 구간', title: '유럽 유심(USIM) / e-SIM', tip: '사전 구매 및 개통 방법 확인 (보조배터리 기내 휴대)' },
     { id: 'hotel_mad1', cat: '숙박', priority: '필수', date: '2/13~15 (2박)', city: '마드리드', title: '마드리드 1차 숙소 (아토차역/솔 인근)', tip: '성인 2 + 아동 1(3인 정원, 침대 2개+) 검색 필수. 마지막 1박과 동일 숙소 및 짐 보관 문의 권장' },
     { id: 'hotel_sev', cat: '숙박', priority: '필수', date: '2/15~18 (3박)', city: '세비야', title: '세비야 숙소 (산타크루스 인근)', tip: '레이 알폰소 엑스, 프티 팰리스 등 트리플/패밀리룸 3인 정원 확인' },
@@ -1261,6 +1261,13 @@ function parseDateAndTime(dateStr) {
     return { dateKey, timeMinutes };
 }
 
+function getChronoCatRank(item) {
+    if (item?.id === 'air_intl' || /항공|비행|열차|기차|버스/.test(item?.title || '')) {
+        return CAT_TIME_RANK['교통'];
+    }
+    return CAT_TIME_RANK[item?.cat] ?? 99;
+}
+
 function sortItems(items) {
     const arr = [...items];
     if (state.sortMode === 'chronological') {
@@ -1269,8 +1276,8 @@ function sortItems(items) {
             const pb = parseDateAndTime(b.date);
             if (pa.dateKey !== pb.dateKey) return pa.dateKey - pb.dateKey;
 
-            const ra = CAT_TIME_RANK[a.cat] ?? 99;
-            const rb = CAT_TIME_RANK[b.cat] ?? 99;
+            const ra = getChronoCatRank(a);
+            const rb = getChronoCatRank(b);
             if (ra !== rb) return ra - rb;
 
             if (pa.timeMinutes !== pb.timeMinutes) return pa.timeMinutes - pb.timeMinutes;
