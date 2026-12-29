@@ -370,6 +370,85 @@
             border-color: var(--primary);
         }
 
+        .toolbar-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sort-switch {
+            display: inline-flex;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: #f1f5f9;
+            padding: 2px;
+        }
+
+        .sort-btn {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .sort-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 1px 4px rgba(30, 64, 175, 0.25);
+        }
+
+        .edit-mode-btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: #334155;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+        }
+
+        .edit-mode-btn:hover {
+            background: #f8fafc;
+        }
+
+        .edit-mode-btn.active {
+            background: #ea580c;
+            color: white;
+            border-color: #ea580c;
+        }
+
+        .edit-input, .edit-select {
+            width: 100%;
+            padding: 4px 7px;
+            border: 1px solid #fb923c;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            color: #0f172a;
+            background: #fff7ed;
+            outline: none;
+            margin-bottom: 4px;
+        }
+
+        .edit-input:focus, .edit-select:focus {
+            border-color: #ea580c;
+            background: white;
+            box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.15);
+        }
+
+        tbody tr.is-editing-row {
+            background: #fffaf5;
+        }
+
         /* Table Card */
         .table-card {
             background: var(--card);
@@ -815,7 +894,14 @@
             <button class="tab-btn" data-filter="pending">미완료만</button>
         </div>
 
-        <input type="text" class="search-box" id="searchInput" placeholder="항목, 도시, 예약번호 검색...">
+        <div class="toolbar-right">
+            <div class="sort-switch" id="sortSwitch" title="정렬 방식 전환">
+                <button class="sort-btn active" data-sort="category">📂 카테고리별</button>
+                <button class="sort-btn" data-sort="chronological">🕒 시간순</button>
+            </div>
+            <button class="edit-mode-btn" id="editModeBtn" title="시간·도시·항목명·팁 직접 수정">✏️ 편집 모드</button>
+            <input type="text" class="search-box" id="searchInput" placeholder="항목, 도시, 예약번호 검색...">
+        </div>
     </div>
 
     <div class="table-card">
@@ -965,11 +1051,21 @@ const DEFAULT_ITEMS = [
     { id: 'tour_prado', cat: '관광·공연', priority: '선택', date: '2/25 (목) 10:30', city: '마드리드', title: '프라도 미술관', tip: '관람 선택 시 사전 예매 권장' }
 ];
 
+const SORT_STORAGE_KEY = 'spain_2027_sort_mode';
+const CAT_TIME_RANK = {
+    '교통': 1,
+    '숙박': 2,
+    '관광·공연': 3,
+    '기타': 4
+};
+
 const state = {
     user: null,
     items: [],
     attachments: {}, // { itemId: [ { id, itemId, name, mimeType, url, storagePath, createdAt } ] }
     filter: 'all',
+    sortMode: localStorage.getItem(SORT_STORAGE_KEY) || 'category',
+    editMode: false,
     search: ''
 };
 
@@ -1147,11 +1243,51 @@ function renderTablePreserveFocus() {
     }
 }
 
+function parseDateAndTime(dateStr) {
+    const s = String(dateStr || '').trim();
+    if (!s) return { dateKey: 99999, timeMinutes: 9999 };
+    if (s.includes('출국 전')) return { dateKey: 0, timeMinutes: 0 };
+
+    const dateMatch = s.match(/(\d{1,2})\s*[./-]\s*(\d{1,2})/);
+    const dateKey = dateMatch
+        ? parseInt(dateMatch[1], 10) * 100 + parseInt(dateMatch[2], 10)
+        : 99999;
+
+    const timeMatch = s.match(/(\d{1,2}):(\d{2})/);
+    const timeMinutes = timeMatch
+        ? parseInt(timeMatch[1], 10) * 60 + parseInt(timeMatch[2], 10)
+        : 9999;
+
+    return { dateKey, timeMinutes };
+}
+
+function sortItems(items) {
+    const arr = [...items];
+    if (state.sortMode === 'chronological') {
+        arr.sort((a, b) => {
+            const pa = parseDateAndTime(a.date);
+            const pb = parseDateAndTime(b.date);
+            if (pa.dateKey !== pb.dateKey) return pa.dateKey - pb.dateKey;
+
+            const ra = CAT_TIME_RANK[a.cat] ?? 99;
+            const rb = CAT_TIME_RANK[b.cat] ?? 99;
+            if (ra !== rb) return ra - rb;
+
+            if (pa.timeMinutes !== pb.timeMinutes) return pa.timeMinutes - pb.timeMinutes;
+
+            return (a.order ?? 9999) - (b.order ?? 9999);
+        });
+    } else {
+        arr.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+    }
+    return arr;
+}
+
 function renderTable() {
     const tbody = document.getElementById('checklistBody');
     const q = state.search.trim().toLowerCase();
 
-    const filtered = state.items.filter(item => {
+    const filtered = sortItems(state.items.filter(item => {
         if (state.filter === 'pending' && item.done) return false;
         if (state.filter !== 'all' && state.filter !== 'pending' && item.cat !== state.filter) return false;
         if (q) {
@@ -1159,12 +1295,14 @@ function renderTable() {
             if (!hay.includes(q)) return false;
         }
         return true;
-    });
+    }));
 
     if (filtered.length === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:36px; color:#64748b;">조건에 맞는 항목이 없습니다.</td></tr>`;
         return;
     }
+
+    const editing = state.editMode;
 
     tbody.innerHTML = filtered.map(item => {
         const caps = state.attachments[item.id] || [];
@@ -1182,25 +1320,41 @@ function renderTable() {
             </div>`;
         }).join('');
 
+        const catCellHtml = editing
+            ? `<select class="edit-select" data-item-id="${escapeHtml(item.id)}" data-field="cat">
+                    ${['교통', '숙박', '관광·공연', '기타'].map(opt => `<option value="${opt}" ${item.cat === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+               </select>
+               <select class="edit-select" data-item-id="${escapeHtml(item.id)}" data-field="priority">
+                    ${['필수', '권장', '선택'].map(opt => `<option value="${opt}" ${item.priority === opt ? 'selected' : ''}>${opt}</option>`).join('')}
+               </select>`
+            : `<div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                    <span class="badge badge-cat">${escapeHtml(item.cat)}</span>
+                    ${getPriorityBadge(item.priority)}
+               </div>`;
+
+        const dateCellHtml = editing
+            ? `<input type="text" class="edit-input" data-item-id="${escapeHtml(item.id)}" data-field="date"
+                    placeholder="예: 2/19 (금) 09:30" value="${escapeHtml(item.date)}">
+               <input type="text" class="edit-input" data-item-id="${escapeHtml(item.id)}" data-field="city"
+                    placeholder="도시" value="${escapeHtml(item.city)}">`
+            : `${escapeHtml(item.date)}<span class="city-sub">${escapeHtml(item.city)}</span>`;
+
+        const titleCellHtml = editing
+            ? `<input type="text" class="edit-input" style="font-weight:700;" data-item-id="${escapeHtml(item.id)}" data-field="title"
+                    placeholder="항목명" value="${escapeHtml(item.title)}">
+               <textarea class="edit-input" rows="2" style="resize:vertical;" data-item-id="${escapeHtml(item.id)}" data-field="tip"
+                    placeholder="핵심 팁">${escapeHtml(item.tip)}</textarea>`
+            : `<div class="item-title">${escapeHtml(item.title)}</div>
+               <div class="item-tip">${escapeHtml(item.tip)}</div>`;
+
         return `
-        <tr class="${item.done ? 'is-done' : ''}" data-row-id="${escapeHtml(item.id)}">
+        <tr class="${item.done ? 'is-done' : ''} ${editing ? 'is-editing-row' : ''}" data-row-id="${escapeHtml(item.id)}">
             <td class="check-col">
                 <input type="checkbox" class="row-check" data-action="toggle" data-item-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''}>
             </td>
-            <td>
-                <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
-                    <span class="badge badge-cat">${escapeHtml(item.cat)}</span>
-                    ${getPriorityBadge(item.priority)}
-                </div>
-            </td>
-            <td class="date-cell">
-                ${escapeHtml(item.date)}
-                <span class="city-sub">${escapeHtml(item.city)}</span>
-            </td>
-            <td>
-                <div class="item-title">${escapeHtml(item.title)}</div>
-                <div class="item-tip">${escapeHtml(item.tip)}</div>
-            </td>
+            <td>${catCellHtml}</td>
+            <td class="date-cell">${dateCellHtml}</td>
+            <td>${titleCellHtml}</td>
             <td>
                 <input type="text" class="input-code" data-item-id="${escapeHtml(item.id)}" data-field="code"
                     placeholder="예약번호 / 확인코드 입력" value="${escapeHtml(item.code)}">
@@ -1708,13 +1862,16 @@ tbody.addEventListener('change', (e) => {
     } else if (el.dataset.action === 'upload') {
         uploadFiles(el.dataset.itemId, el.files);
         el.value = '';
+    } else if (el.dataset.field === 'cat' || el.dataset.field === 'priority') {
+        scheduleFieldUpdate(el.dataset.itemId, el.dataset.field, el.value);
     }
 });
 
 tbody.addEventListener('input', (e) => {
     const el = e.target;
-    if (el.dataset.field === 'code' || el.dataset.field === 'memo') {
-        scheduleFieldUpdate(el.dataset.itemId, el.dataset.field, el.value);
+    const f = el.dataset.field;
+    if (f === 'code' || f === 'memo' || f === 'date' || f === 'city' || f === 'title' || f === 'tip') {
+        scheduleFieldUpdate(el.dataset.itemId, f, el.value);
     }
 });
 
@@ -1811,6 +1968,31 @@ document.getElementById('filterTabs').addEventListener('click', (e) => {
     btn.classList.add('active');
     state.filter = btn.dataset.filter;
     renderTable();
+});
+
+function syncSortSwitchUI() {
+    document.querySelectorAll('#sortSwitch .sort-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.sort === state.sortMode);
+    });
+}
+syncSortSwitchUI();
+
+document.getElementById('sortSwitch').addEventListener('click', (e) => {
+    const btn = e.target.closest('.sort-btn');
+    if (!btn) return;
+    state.sortMode = btn.dataset.sort;
+    localStorage.setItem(SORT_STORAGE_KEY, state.sortMode);
+    syncSortSwitchUI();
+    renderTable();
+});
+
+document.getElementById('editModeBtn').addEventListener('click', (e) => {
+    state.editMode = !state.editMode;
+    const btn = e.currentTarget;
+    btn.classList.toggle('active', state.editMode);
+    btn.textContent = state.editMode ? '✅ 편집 완료' : '✏️ 편집 모드';
+    renderTable();
+    showToast(state.editMode ? '편집 모드: 날짜·시간·항목명을 수정하면 자동 저장됩니다' : '편집 모드가 종료되었습니다');
 });
 
 document.getElementById('searchInput').addEventListener('input', (e) => {
